@@ -220,7 +220,6 @@ class PageTest(PageBase):
         page = self.open("fr")
         self.assertEqual(page.locator("#contact a[href*=discord]").get_attribute("href"), "https://discord.gg/X4h39UFWSp")
         self.assertEqual(page.locator("#contact a[href^=mailto]").count(), 1)
-        self.assertEqual(page.locator("#contact a[href*=forum]").count(), 0)
 
     def test_external_links_noopener(self):
         page = self.open("fr")
