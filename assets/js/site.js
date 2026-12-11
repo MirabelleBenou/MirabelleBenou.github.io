@@ -155,7 +155,7 @@
       var th = el("th", null, pick(r.nom, state.lang));
       th.scope = "row";
       tr.appendChild(th);
-      ["mpmm", "balises", "fond", "ac"].forEach(function (k) {
+      ["mpmm", "tuiles", "balises", "fond", "ac"].forEach(function (k) {
         var c = r[k] || {};
         var td = document.createElement("td");
         var etat = /^[a-z-]+$/.test(c.etat || "") ? c.etat : "partiel";

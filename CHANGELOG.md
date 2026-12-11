@@ -13,6 +13,14 @@ The tools' versions and the latest releases shown on the site are updated every 
 
 ## Unreleased
 
+## HUB-V1.2.0 — 2026-12-11
+
+**The theatres table says where the map tiles come from**
+- A new column, "DCS map tiles": ours, captured in DCS at the version shown, or those of DCS Olympus, an outside service whose date we do not know.
+- Iraq and Mariana Islands WWII are listed as not planned for now.
+- Kola and The Channel show "Map not owned" for what has to be read in the game.
+- The operations map backgrounds are brought up to date (Nevada, Mariana Islands done; Persian Gulf being checked).
+
 ## HUB-V1.1.1 — 2026-12-11
 
 **Mission Tools offline**

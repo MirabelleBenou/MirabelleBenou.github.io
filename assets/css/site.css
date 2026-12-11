@@ -112,8 +112,15 @@ html[lang="fr"] [data-l="en"],html[lang="en"] [data-l="fr"]{display:none!importa
 .st-en-cours{color:#245FA8}
 .st-a-venir{color:#6B7385}
 .st-a-venir::before{background:transparent;border:1.5px solid currentColor}
+.st-bloque{color:#9A3A2A}
+.st-bloque::before{border-radius:2px}
+.st-non-prevu{color:#8A90A0}
+.st-non-prevu::before{background:transparent;border-top:2px solid currentColor;border-radius:0;height:0;width:9px;transform:translateY(-4px)}
 .st span{color:var(--ink)}
+.st-non-prevu span{color:#8A90A0}
 .st-a-venir span{color:#6B7385}
+
+.tnote{font-size:13px;color:var(--ink3);max-width:72ch}
 
 /* news */
 .news{display:flex;flex-direction:column}

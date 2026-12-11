@@ -10,6 +10,11 @@
     "fr": "Complet",
     "en": "Complete"
    },
+   "tuiles": {
+    "etat": "partiel",
+    "fr": "Sat : les nôtres (DCS 2.9.32) · Alt : Olympus, les nôtres en cours",
+    "en": "Sat: ours (DCS 2.9.32) · Alt: Olympus, ours in progress"
+   },
    "balises": {
     "etat": "complet",
     "fr": "Complet",
@@ -36,6 +41,11 @@
     "fr": "Complet, DCS 2.9.32",
     "en": "Complete, DCS 2.9.32"
    },
+   "tuiles": {
+    "etat": "partiel",
+    "fr": "Olympus · les nôtres (DCS 2.9.32) à venir",
+    "en": "Olympus · ours (DCS 2.9.32) to come"
+   },
    "balises": {
     "etat": "complet",
     "fr": "Complet",
@@ -48,8 +58,8 @@
    },
    "ac": {
     "etat": "complet",
-    "fr": "139 terrains",
-    "en": "139 airfields"
+    "fr": "139 terrains, DCS 2.9.32",
+    "en": "139 airfields, DCS 2.9.32"
    }
   },
   {
@@ -62,6 +72,11 @@
     "fr": "Complet",
     "en": "Complete"
    },
+   "tuiles": {
+    "etat": "partiel",
+    "fr": "Olympus · les nôtres à venir",
+    "en": "Olympus · ours to come"
+   },
    "balises": {
     "etat": "complet",
     "fr": "Complet",
@@ -75,7 +90,7 @@
    "ac": {
     "etat": "a-venir",
     "fr": "À venir",
-    "en": "Coming soon"
+    "en": "To come"
    }
   },
   {
@@ -88,10 +103,15 @@
     "fr": "Terrains et places",
     "en": "Airfields and parking"
    },
+   "tuiles": {
+    "etat": "a-venir",
+    "fr": "Aucune · les nôtres à venir",
+    "en": "None · ours to come"
+   },
    "balises": {
     "etat": "a-venir",
     "fr": "À venir",
-    "en": "Coming soon"
+    "en": "To come"
    },
    "fond": {
     "etat": "complet",
@@ -101,7 +121,7 @@
    "ac": {
     "etat": "a-venir",
     "fr": "À venir",
-    "en": "Coming soon"
+    "en": "To come"
    }
   },
   {
@@ -114,10 +134,15 @@
     "fr": "Terrains et places",
     "en": "Airfields and parking"
    },
+   "tuiles": {
+    "etat": "a-venir",
+    "fr": "Aucune · les nôtres à venir",
+    "en": "None · ours to come"
+   },
    "balises": {
     "etat": "a-venir",
     "fr": "À venir",
-    "en": "Coming soon"
+    "en": "To come"
    },
    "fond": {
     "etat": "complet",
@@ -127,7 +152,7 @@
    "ac": {
     "etat": "a-venir",
     "fr": "À venir",
-    "en": "Coming soon"
+    "en": "To come"
    }
   },
   {
@@ -140,10 +165,15 @@
     "fr": "Terrains et places",
     "en": "Airfields and parking"
    },
+   "tuiles": {
+    "etat": "bloque",
+    "fr": "Carte non possédée",
+    "en": "Map not owned"
+   },
    "balises": {
-    "etat": "a-venir",
-    "fr": "À venir",
-    "en": "Coming soon"
+    "etat": "bloque",
+    "fr": "Carte non possédée",
+    "en": "Map not owned"
    },
    "fond": {
     "etat": "complet",
@@ -151,9 +181,9 @@
     "en": "Complete"
    },
    "ac": {
-    "etat": "a-venir",
-    "fr": "À venir",
-    "en": "Coming soon"
+    "etat": "bloque",
+    "fr": "Carte non possédée",
+    "en": "Map not owned"
    }
   },
   {
@@ -166,10 +196,15 @@
     "fr": "Terrains et places",
     "en": "Airfields and parking"
    },
+   "tuiles": {
+    "etat": "en-cours",
+    "fr": "Olympus, en panne : correction en cours",
+    "en": "Olympus, down: fix in progress"
+   },
    "balises": {
     "etat": "a-venir",
     "fr": "À venir",
-    "en": "Coming soon"
+    "en": "To come"
    },
    "fond": {
     "etat": "complet",
@@ -179,7 +214,7 @@
    "ac": {
     "etat": "a-venir",
     "fr": "À venir",
-    "en": "Coming soon"
+    "en": "To come"
    }
   },
   {
@@ -192,20 +227,25 @@
     "fr": "Terrains et places",
     "en": "Airfields and parking"
    },
+   "tuiles": {
+    "etat": "a-venir",
+    "fr": "Aucune · les nôtres à venir",
+    "en": "None · ours to come"
+   },
    "balises": {
     "etat": "a-venir",
     "fr": "À venir",
-    "en": "Coming soon"
+    "en": "To come"
    },
    "fond": {
     "etat": "a-venir",
-    "fr": "À venir",
-    "en": "Coming soon"
+    "fr": "À venir (source à trouver)",
+    "en": "To come (source needed)"
    },
    "ac": {
     "etat": "a-venir",
     "fr": "À venir",
-    "en": "Coming soon"
+    "en": "To come"
    }
   },
   {
@@ -218,20 +258,25 @@
     "fr": "Terrains et places",
     "en": "Airfields and parking"
    },
+   "tuiles": {
+    "etat": "partiel",
+    "fr": "Olympus · les nôtres à venir",
+    "en": "Olympus · ours to come"
+   },
    "balises": {
     "etat": "a-venir",
     "fr": "À venir",
-    "en": "Coming soon"
+    "en": "To come"
    },
    "fond": {
-    "etat": "en-cours",
-    "fr": "En cours",
-    "en": "In progress"
+    "etat": "complet",
+    "fr": "Complet",
+    "en": "Complete"
    },
    "ac": {
     "etat": "a-venir",
     "fr": "À venir",
-    "en": "Coming soon"
+    "en": "To come"
    }
   },
   {
@@ -244,20 +289,25 @@
     "fr": "Terrains et places",
     "en": "Airfields and parking"
    },
+   "tuiles": {
+    "etat": "partiel",
+    "fr": "Olympus · les nôtres à venir",
+    "en": "Olympus · ours to come"
+   },
    "balises": {
     "etat": "a-venir",
     "fr": "À venir",
-    "en": "Coming soon"
+    "en": "To come"
    },
    "fond": {
-    "etat": "a-venir",
-    "fr": "À venir",
-    "en": "Coming soon"
+    "etat": "en-cours",
+    "fr": "Fabriqué, à valider",
+    "en": "Built, being checked"
    },
    "ac": {
     "etat": "a-venir",
     "fr": "À venir",
-    "en": "Coming soon"
+    "en": "To come"
    }
   },
   {
@@ -270,20 +320,25 @@
     "fr": "Terrains et places",
     "en": "Airfields and parking"
    },
+   "tuiles": {
+    "etat": "partiel",
+    "fr": "Olympus · les nôtres à venir",
+    "en": "Olympus · ours to come"
+   },
    "balises": {
     "etat": "a-venir",
     "fr": "À venir",
-    "en": "Coming soon"
+    "en": "To come"
    },
    "fond": {
     "etat": "a-venir",
     "fr": "À venir",
-    "en": "Coming soon"
+    "en": "To come"
    },
    "ac": {
     "etat": "a-venir",
     "fr": "À venir",
-    "en": "Coming soon"
+    "en": "To come"
    }
   },
   {
@@ -296,20 +351,56 @@
     "fr": "Terrains et places",
     "en": "Airfields and parking"
    },
+   "tuiles": {
+    "etat": "bloque",
+    "fr": "Carte non possédée",
+    "en": "Map not owned"
+   },
    "balises": {
-    "etat": "a-venir",
-    "fr": "À venir",
-    "en": "Coming soon"
+    "etat": "bloque",
+    "fr": "Carte non possédée",
+    "en": "Map not owned"
    },
    "fond": {
     "etat": "a-venir",
     "fr": "À venir",
-    "en": "Coming soon"
+    "en": "To come"
    },
    "ac": {
-    "etat": "a-venir",
-    "fr": "À venir",
-    "en": "Coming soon"
+    "etat": "bloque",
+    "fr": "Carte non possédée",
+    "en": "Map not owned"
+   }
+  },
+  {
+   "nom": {
+    "fr": "Iraq",
+    "en": "Iraq"
+   },
+   "mpmm": {
+    "etat": "non-prevu",
+    "fr": "Non prévu",
+    "en": "Not planned"
+   },
+   "tuiles": {
+    "etat": "non-prevu",
+    "fr": "Non prévu",
+    "en": "Not planned"
+   },
+   "balises": {
+    "etat": "non-prevu",
+    "fr": "Non prévu",
+    "en": "Not planned"
+   },
+   "fond": {
+    "etat": "non-prevu",
+    "fr": "Non prévu",
+    "en": "Not planned"
+   },
+   "ac": {
+    "etat": "non-prevu",
+    "fr": "Non prévu",
+    "en": "Not planned"
    }
   },
   {
@@ -318,24 +409,29 @@
     "en": "Mariana Islands WWII"
    },
    "mpmm": {
-    "etat": "a-venir",
-    "fr": "À venir",
-    "en": "Coming soon"
+    "etat": "non-prevu",
+    "fr": "Non prévu",
+    "en": "Not planned"
+   },
+   "tuiles": {
+    "etat": "non-prevu",
+    "fr": "Non prévu",
+    "en": "Not planned"
    },
    "balises": {
-    "etat": "a-venir",
-    "fr": "À venir",
-    "en": "Coming soon"
+    "etat": "non-prevu",
+    "fr": "Non prévu",
+    "en": "Not planned"
    },
    "fond": {
-    "etat": "a-venir",
-    "fr": "À venir",
-    "en": "Coming soon"
+    "etat": "non-prevu",
+    "fr": "Non prévu",
+    "en": "Not planned"
    },
    "ac": {
-    "etat": "a-venir",
-    "fr": "À venir",
-    "en": "Coming soon"
+    "etat": "non-prevu",
+    "fr": "Non prévu",
+    "en": "Not planned"
    }
   }
  ]

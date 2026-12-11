@@ -88,7 +88,11 @@ class PageTest(PageBase):
         for t in rows_text:
             self.assertTrue(any(tag in t for tag in all_tags), t)
         # table des theatres
-        self.assertEqual(page.locator("#theatres-body tr").count(), 13)
+        self.assertEqual(page.locator("#theatres-body tr").count(), 14)
+        self.assertEqual(page.locator("#theatres-body tr").first.locator("td").count(), 5)
+        for nom in ("Iraq", "Mariana Islands WWII"):
+            row = page.locator("#theatres-body tr", has=page.locator("th", has_text=nom)).last
+            self.assertEqual(row.locator(".st-non-prevu").count(), 5, nom)
         # rien d'indefini a l'ecran
         body = page.inner_text("body")
         self.assertNotIn("undefined", body)
