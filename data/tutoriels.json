@@ -1,11 +1,17 @@
 {
-  "playlist": "",
+  "playlist": "https://www.youtube.com/playlist?list=PLF9lbrrPkw3U",
   "videos": [
     {
       "id": "presentation",
       "titre": {"fr": "Squadron Ready Room — présentation", "en": "Squadron Ready Room — overview"},
       "outil": {"fr": "Toute la suite", "en": "The whole suite"},
       "youtube": {"fr": "xGKI5UlwhC8", "en": "G3soteXtz64"}
+    },
+    {
+      "id": "tuto-1-briefing-standard",
+      "titre": {"fr": "Écrire le briefing — format standard", "en": "Writing the briefing — standard format"},
+      "outil": {"fr": "Mission Plan · Briefing Generator", "en": "Mission Plan · Briefing Generator"},
+      "youtube": {"fr": "BD60RlthvAA", "en": "y2V2v9Q4-4M"}
     }
   ]
 }
