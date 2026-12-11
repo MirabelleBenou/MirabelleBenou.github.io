@@ -13,6 +13,11 @@ The tools' versions and the latest releases shown on the site are updated every 
 
 ## Unreleased
 
+## HUB-V1.2.3 — 2026-12-11
+
+**Tutorial 2 in the Tutorials section**
+- "Writing the briefing — advanced format" (Mission Plan · Briefing Generator), in English and French: each language shows its own video.
+
 ## HUB-V1.2.2 — 2026-12-11
 
 **Tutorial 1 in the Tutorials section**

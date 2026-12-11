@@ -12,6 +12,12 @@
       "titre": {"fr": "Écrire le briefing — format standard", "en": "Writing the briefing — standard format"},
       "outil": {"fr": "Mission Plan · Briefing Generator", "en": "Mission Plan · Briefing Generator"},
       "youtube": {"fr": "BD60RlthvAA", "en": "y2V2v9Q4-4M"}
+    },
+    {
+      "id": "tuto-2-briefing-avance",
+      "titre": {"fr": "Écrire le briefing — format avancé", "en": "Writing the briefing — advanced format"},
+      "outil": {"fr": "Mission Plan · Briefing Generator", "en": "Mission Plan · Briefing Generator"},
+      "youtube": {"fr": "navTKywz9ZU", "en": "GPszkXiAcD8"}
     }
   ]
 }
