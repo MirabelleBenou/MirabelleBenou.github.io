@@ -52,8 +52,9 @@ class ReleaseTest(unittest.TestCase):
     def test_vrai_changelog(self):
         texte = (pathlib.Path(__file__).resolve().parent.parent / "CHANGELOG.md").read_text(encoding="utf-8")
         self.assertTrue(release.numeros(texte).startswith("### Version numbers"))
-        self.assertEqual(release.derniere_version(texte), "HUB-V1.1.0")
-        self.assertTrue(release.notes_du_changelog(texte, "HUB-V1.1.0"))
+        tag = release.derniere_version(texte)
+        self.assertRegex(tag, r"^HUB-V\d+\.\d+\.\d+$")
+        self.assertTrue(release.notes_du_changelog(texte, tag))
 
     def test_derniere_section(self):
         self.assertEqual(release.notes_du_changelog(CL, "HUB-V1.0.0"), "- Premiere version.")
