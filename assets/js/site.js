@@ -120,6 +120,14 @@
     });
     list = list.slice(0, 3);
     empty.hidden = list.length > 0;
+    var flash = document.getElementById("newsflash");
+    if (flash) {
+      flash.hidden = list.length === 0;
+      if (list.length) {
+        var f = list[0], fd = fmtDate(f.e.date, state.lang, false);
+        document.getElementById("nf-text").textContent = f.name + " " + f.e.tag + (fd ? " · " + fd : "");
+      }
+    }
     list.forEach(function (x) {
       var row = el("div", "row");
       row.appendChild(el("span", "d", fmtDate(x.e.date, state.lang, true)));

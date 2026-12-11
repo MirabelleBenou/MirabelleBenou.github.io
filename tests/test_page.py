@@ -10,6 +10,7 @@ from urllib.parse import urlparse
 from playwright.sync_api import sync_playwright
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DEMO = "https://readyroom-demo.tail777510.ts.net/"
 SECTIONS = ["accueil", "cycle", "outils", "commencer", "tutoriels", "theatres", "nouveautes", "contact", "merci"]
 # mots temoins : propres a l'autre langue
 FR_WORDS = ["Les outils", "Merci", "Théâtres", "Dernières nouveautés", "Nous écrire", "Tutoriels", "Par où commencer",
@@ -141,10 +142,10 @@ class PageTest(PageBase):
 
     def test_per_language_links(self):
         page = self.open("fr")
-        self.assertTrue(page.locator("#outil-rr a").first.get_attribute("href").endswith("/dcs-squadron-ready-room/fr/"))
+        self.assertTrue(page.locator("#outil-rr a[data-href-fr]").get_attribute("href").endswith("/dcs-squadron-ready-room/fr/"))
         self.assertTrue(page.locator("#outil-rra a").first.get_attribute("href").endswith("README.fr.md"))
         page.click("[data-set-lang=en]")
-        self.assertTrue(page.locator("#outil-rr a").first.get_attribute("href").endswith("/dcs-squadron-ready-room/"))
+        self.assertTrue(page.locator("#outil-rr a[data-href-fr]").get_attribute("href").endswith("/dcs-squadron-ready-room/"))
         self.assertTrue(page.locator("#outil-rra a").first.get_attribute("href").endswith("README.md"))
 
     def test_roles_link_to_cards(self):
@@ -152,12 +153,31 @@ class PageTest(PageBase):
         hrefs = page.eval_on_selector_all("#commencer .role a", "els => els.map(e => e.getAttribute('href'))")
         self.assertTrue(hrefs)
         for h in hrefs:
+            if h == DEMO:
+                continue  # le seul lien externe permis : la Ready Room de demonstration
             self.assertTrue(h.startswith("#outil-"))
             self.assertEqual(page.locator(h).count(), 1)
 
+    def test_demo_link(self):
+        page = self.open("fr")
+        self.assertEqual(page.locator('#outil-rr a').first.get_attribute("href"), DEMO)
+        self.assertEqual(page.locator('#commencer a[href="%s"]' % DEMO).count(), 2)
+
     def test_no_third_party_requests(self):
+        # seule exception permise : les vignettes YouTube des tutoriels (cadrage §1, regle 4)
         self.open("fr")
-        self.assertEqual(self.hosts, {self.base.split("//")[1]})
+        self.assertEqual(self.hosts - {"i.ytimg.com"}, {self.base.split("//")[1]})
+
+    def test_newsflash_points_to_latest_release(self):
+        page = self.open("fr")
+        flash = page.locator("#newsflash")
+        self.assertTrue(flash.is_visible())
+        self.assertEqual(flash.get_attribute("href"), "#nouveautes")
+        first = page.locator("#news .row .w").first.text_content()
+        self.assertIn(first.strip(), " ".join(page.inner_text("#nf-text").split()))
+        self.assertEqual(page.locator('#nav a[href="#nouveautes"]').count(), 1)
+        page.click("[data-set-lang=en]")
+        self.assertIn("All the news", page.inner_text("#newsflash"))
 
     def test_widths_no_horizontal_scroll(self):
         for lang in ("fr", "en"):
@@ -214,6 +234,7 @@ class NoVersionsTest(PageBase):
         self.assertNotIn("undefined", body)
         self.assertNotIn("null", body)
         self.assertEqual(page.locator("#news .row").count(), 0)
+        self.assertFalse(page.locator("#newsflash").is_visible())
         self.assertEqual(self.errors, [])
 
     def test_versions_garbage(self):
@@ -227,7 +248,9 @@ class TutorialsTest(PageBase):
         return {"**/data/tutoriels.json": lambda r: r.fulfill(status=200, content_type="application/json", body=json.dumps(body))}
 
     def test_empty_ids_waiting_sentence(self):
-        page = self.open("fr")
+        data = {"playlist": "", "videos": [{"id": "x", "titre": {"fr": "T", "en": "T"}, "outil": {"fr": "a", "en": "a"},
+                                            "youtube": {"fr": "", "en": ""}}]}
+        page = self.open("fr", routes=self.tutos(data))
         self.assertEqual(page.locator("#videos .video").count(), 0)
         self.assertTrue(page.locator("#videos-empty").is_visible())
         self.assertIn("Les premiers tutoriels arrivent.", page.inner_text("#tutoriels"))
