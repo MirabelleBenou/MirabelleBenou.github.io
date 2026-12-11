@@ -13,6 +13,11 @@ The tools' versions and the latest releases shown on the site are updated every 
 
 ## Unreleased
 
+## HUB-V1.1.1 — 2026-12-11
+
+**Mission Tools offline**
+- The Mission Tools card has an "Offline" link to its latest release, like Mission Plan and Mission Map.
+
 ## HUB-V1.1.0 — 2026-12-11
 
 **What's new, at the top of the page**
