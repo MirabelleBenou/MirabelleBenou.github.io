@@ -7,7 +7,8 @@ _spec = importlib.util.spec_from_file_location("hub_release", _p)
 release = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(release)
 
-CL = "# Changelog\n\n## HUB-V1.1.0 — 2026-12-12\n\n- Un raccourci.\n\n## HUB-V1.0.0 — 2026-12-11\n\n- Premiere version.\n"
+GRILLE = "### Version numbers\n\nEach release is tagged `HUB-V<major>.<minor>.<patch>`.\n"
+CL = "# Changelog\n\n" + GRILLE + "\n## Unreleased\n\n## HUB-V1.1.0 — 2026-12-12\n\n- Un raccourci.\n\n## HUB-V1.0.0 — 2026-12-11\n\n- Premiere version.\n"
 SHA = "a" * 40
 
 
@@ -35,8 +36,24 @@ class ReleaseTest(unittest.TestCase):
         post = [c for c in api.calls if c[0] == "POST"][0]
         self.assertEqual(post[2]["tag_name"], "HUB-V1.1.0")
         self.assertEqual(post[2]["target_commitish"], SHA)
-        self.assertEqual(post[2]["body"], "- Un raccourci.")
+        self.assertEqual(post[2]["body"], "- Un raccourci.\n\n" + GRILLE.strip())
         self.assertIn(("DELETE", "/git/refs/heads/release/HUB-V1.1.0", None), api.calls)
+
+    def test_essai_ne_cree_rien(self):
+        rc, api = self.run_(branche="release/essai-x", main="b" * 40)
+        self.assertEqual(rc, 0)
+        self.assertFalse([c for c in api.calls if c[0] in ("POST", "GET")])
+        self.assertIn(("DELETE", "/git/refs/heads/release/essai-x", None), api.calls)
+
+    def test_sans_grille(self):
+        rc, api = self.run_(cl=CL.replace(GRILLE, ""))
+        self.assertEqual((rc, api.calls), (1, []))
+
+    def test_vrai_changelog(self):
+        texte = (pathlib.Path(__file__).resolve().parent.parent / "CHANGELOG.md").read_text(encoding="utf-8")
+        self.assertTrue(release.numeros(texte).startswith("### Version numbers"))
+        self.assertEqual(release.derniere_version(texte), "HUB-V1.1.0")
+        self.assertTrue(release.notes_du_changelog(texte, "HUB-V1.1.0"))
 
     def test_derniere_section(self):
         self.assertEqual(release.notes_du_changelog(CL, "HUB-V1.0.0"), "- Premiere version.")

@@ -1,9 +1,11 @@
 """Publie une release du hub depuis une branche release/HUB-V<x.y.z> (bibliotheque standard seule).
 
 Lance par .github/workflows/release.yml. Controles, dans l'ordre :
-  1. la branche s'appelle release/HUB-V<x.y.z> ;
+  1. la branche s'appelle release/HUB-V<x.y.z> (ou release/essai-<nom> : les memes controles sur la version la plus
+     recente du CHANGELOG, la tete de main exceptee, rien n'est cree ; la branche est supprimee) ;
   2. sa tete est la tete de main (la branche ne porte aucun commit a elle) ;
-  3. CHANGELOG.md a une section « ## HUB-V<x.y.z> — <date> » non vide : ce sont les notes de la release ;
+  3. CHANGELOG.md a une section « ## HUB-V<x.y.z> — <date> » non vide et l'en-tete « ### Version numbers » : les notes
+     de la release sont la section, puis ce paragraphe mot pour mot (methode, R880) ;
   4. le tag n'existe pas encore.
 Puis : la release est creee sur ce commit (le tag avec elle), et la branche release/ est supprimee.
 Code 0 si tout va bien, 1 sinon (le message dit quel controle a echoue). Le jeton n'est jamais ecrit.
@@ -17,6 +19,18 @@ import urllib.error
 import urllib.request
 
 RE_BRANCHE = re.compile(r"release/(HUB-V\d+\.\d+\.\d+)")
+RE_ESSAI = re.compile(r"release/essai-[A-Za-z0-9._-]+")
+
+
+def numeros(texte):
+    """Le paragraphe « ### Version numbers » de l'en-tete (titre compris), jusqu'a la premiere section « ## », ou None."""
+    m = re.search(r"^### Version numbers\n.*?(?=^## )", texte, flags=re.M | re.S)
+    return m.group(0).strip() if m else None
+
+
+def derniere_version(texte):
+    m = re.search(r"^##\s+(HUB-V\d+\.\d+\.\d+)", texte, flags=re.M)
+    return m.group(1) if m else None
 
 
 def notes_du_changelog(texte, tag):
@@ -63,17 +77,24 @@ def git(*args):
 
 def publier(branche, tete, tete_main, changelog, api, log=print):
     m = RE_BRANCHE.fullmatch(branche or "")
-    if not m:
-        log("ECHEC 1 : la branche %r n'est pas release/HUB-V<x.y.z>" % branche)
+    essai = bool(RE_ESSAI.fullmatch(branche or ""))
+    if not m and not essai:
+        log("ECHEC 1 : la branche %r n'est ni release/HUB-V<x.y.z> ni release/essai-<nom>" % branche)
         return 1
-    tag = m.group(1)
-    if not tete or tete != tete_main:
+    tag = m.group(1) if m else derniere_version(changelog)
+    if not essai and (not tete or tete != tete_main):
         log("ECHEC 2 : la tete de la branche (%s) n'est pas la tete de main (%s)" % (tete, tete_main))
         return 1
-    notes = notes_du_changelog(changelog, tag)
-    if not notes:
-        log("ECHEC 3 : CHANGELOG.md n'a pas de section %s non vide" % tag)
+    notes = notes_du_changelog(changelog, tag) if tag else None
+    grille = numeros(changelog)
+    if not notes or not grille:
+        log("ECHEC 3 : CHANGELOG.md n'a pas de section %s non vide, ou pas d'en-tete « ### Version numbers »" % tag)
         return 1
+    notes = notes + "\n\n" + grille
+    if essai:
+        log("ESSAI : controles OK pour %s ; rien n'est cree." % tag)
+        statut, _ = api.request("DELETE", "/git/refs/heads/" + branche)
+        return 0
     statut, _ = api.request("GET", "/git/ref/tags/" + tag)
     if statut == 200:
         log("ECHEC 4 : le tag %s existe deja" % tag)
