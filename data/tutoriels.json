@@ -18,6 +18,12 @@
       "titre": {"fr": "Écrire le briefing — format avancé", "en": "Writing the briefing — advanced format"},
       "outil": {"fr": "Mission Plan · Briefing Generator", "en": "Mission Plan · Briefing Generator"},
       "youtube": {"fr": "navTKywz9ZU", "en": "GPszkXiAcD8"}
+    },
+    {
+      "id": "tuto-3-photo-reco",
+      "titre": {"fr": "La photo de reconnaissance", "en": "The reconnaissance photo"},
+      "outil": {"fr": "Mission Plan · Recon Station", "en": "Mission Plan · Recon Station"},
+      "youtube": {"fr": "30_YC05h_VM", "en": "wFXUU9shUlM"}
     }
   ]
 }

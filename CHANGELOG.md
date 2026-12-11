@@ -13,6 +13,11 @@ The tools' versions and the latest releases shown on the site are updated every 
 
 ## Unreleased
 
+## HUB-V1.2.4 — 2026-12-11
+
+**Tutorial 3 in the Tutorials section**
+- "The reconnaissance photo" (Mission Plan · Recon Station), in English and French: each language shows its own video.
+
 ## HUB-V1.2.3 — 2026-12-11
 
 **Tutorial 2 in the Tutorials section**
