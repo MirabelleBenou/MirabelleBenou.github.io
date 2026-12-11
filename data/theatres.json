@@ -1,0 +1,342 @@
+{
+ "theatres": [
+  {
+   "nom": {
+    "fr": "Syria",
+    "en": "Syria"
+   },
+   "mpmm": {
+    "etat": "complet",
+    "fr": "Complet",
+    "en": "Complete"
+   },
+   "balises": {
+    "etat": "complet",
+    "fr": "Complet",
+    "en": "Complete"
+   },
+   "fond": {
+    "etat": "complet",
+    "fr": "Complet",
+    "en": "Complete"
+   },
+   "ac": {
+    "etat": "complet",
+    "fr": "82 terrains",
+    "en": "82 airfields"
+   }
+  },
+  {
+   "nom": {
+    "fr": "Germany (Cold War)",
+    "en": "Germany (Cold War)"
+   },
+   "mpmm": {
+    "etat": "complet",
+    "fr": "Complet, DCS 2.9.32",
+    "en": "Complete, DCS 2.9.32"
+   },
+   "balises": {
+    "etat": "complet",
+    "fr": "Complet",
+    "en": "Complete"
+   },
+   "fond": {
+    "etat": "complet",
+    "fr": "Complet",
+    "en": "Complete"
+   },
+   "ac": {
+    "etat": "complet",
+    "fr": "139 terrains",
+    "en": "139 airfields"
+   }
+  },
+  {
+   "nom": {
+    "fr": "Caucasus",
+    "en": "Caucasus"
+   },
+   "mpmm": {
+    "etat": "complet",
+    "fr": "Complet",
+    "en": "Complete"
+   },
+   "balises": {
+    "etat": "complet",
+    "fr": "Complet",
+    "en": "Complete"
+   },
+   "fond": {
+    "etat": "complet",
+    "fr": "Complet",
+    "en": "Complete"
+   },
+   "ac": {
+    "etat": "a-venir",
+    "fr": "À venir",
+    "en": "Coming soon"
+   }
+  },
+  {
+   "nom": {
+    "fr": "Afghanistan",
+    "en": "Afghanistan"
+   },
+   "mpmm": {
+    "etat": "partiel",
+    "fr": "Terrains et places",
+    "en": "Airfields and parking"
+   },
+   "balises": {
+    "etat": "a-venir",
+    "fr": "À venir",
+    "en": "Coming soon"
+   },
+   "fond": {
+    "etat": "complet",
+    "fr": "Complet",
+    "en": "Complete"
+   },
+   "ac": {
+    "etat": "a-venir",
+    "fr": "À venir",
+    "en": "Coming soon"
+   }
+  },
+  {
+   "nom": {
+    "fr": "Sinaï",
+    "en": "Sinai"
+   },
+   "mpmm": {
+    "etat": "partiel",
+    "fr": "Terrains et places",
+    "en": "Airfields and parking"
+   },
+   "balises": {
+    "etat": "a-venir",
+    "fr": "À venir",
+    "en": "Coming soon"
+   },
+   "fond": {
+    "etat": "complet",
+    "fr": "Complet",
+    "en": "Complete"
+   },
+   "ac": {
+    "etat": "a-venir",
+    "fr": "À venir",
+    "en": "Coming soon"
+   }
+  },
+  {
+   "nom": {
+    "fr": "Kola",
+    "en": "Kola"
+   },
+   "mpmm": {
+    "etat": "partiel",
+    "fr": "Terrains et places",
+    "en": "Airfields and parking"
+   },
+   "balises": {
+    "etat": "a-venir",
+    "fr": "À venir",
+    "en": "Coming soon"
+   },
+   "fond": {
+    "etat": "complet",
+    "fr": "Complet",
+    "en": "Complete"
+   },
+   "ac": {
+    "etat": "a-venir",
+    "fr": "À venir",
+    "en": "Coming soon"
+   }
+  },
+  {
+   "nom": {
+    "fr": "Mariana Islands",
+    "en": "Mariana Islands"
+   },
+   "mpmm": {
+    "etat": "partiel",
+    "fr": "Terrains et places",
+    "en": "Airfields and parking"
+   },
+   "balises": {
+    "etat": "a-venir",
+    "fr": "À venir",
+    "en": "Coming soon"
+   },
+   "fond": {
+    "etat": "complet",
+    "fr": "Complet",
+    "en": "Complete"
+   },
+   "ac": {
+    "etat": "a-venir",
+    "fr": "À venir",
+    "en": "Coming soon"
+   }
+  },
+  {
+   "nom": {
+    "fr": "South Atlantic",
+    "en": "South Atlantic"
+   },
+   "mpmm": {
+    "etat": "partiel",
+    "fr": "Terrains et places",
+    "en": "Airfields and parking"
+   },
+   "balises": {
+    "etat": "a-venir",
+    "fr": "À venir",
+    "en": "Coming soon"
+   },
+   "fond": {
+    "etat": "a-venir",
+    "fr": "À venir",
+    "en": "Coming soon"
+   },
+   "ac": {
+    "etat": "a-venir",
+    "fr": "À venir",
+    "en": "Coming soon"
+   }
+  },
+  {
+   "nom": {
+    "fr": "Nevada",
+    "en": "Nevada"
+   },
+   "mpmm": {
+    "etat": "partiel",
+    "fr": "Terrains et places",
+    "en": "Airfields and parking"
+   },
+   "balises": {
+    "etat": "a-venir",
+    "fr": "À venir",
+    "en": "Coming soon"
+   },
+   "fond": {
+    "etat": "en-cours",
+    "fr": "En cours",
+    "en": "In progress"
+   },
+   "ac": {
+    "etat": "a-venir",
+    "fr": "À venir",
+    "en": "Coming soon"
+   }
+  },
+  {
+   "nom": {
+    "fr": "Persian Gulf",
+    "en": "Persian Gulf"
+   },
+   "mpmm": {
+    "etat": "partiel",
+    "fr": "Terrains et places",
+    "en": "Airfields and parking"
+   },
+   "balises": {
+    "etat": "a-venir",
+    "fr": "À venir",
+    "en": "Coming soon"
+   },
+   "fond": {
+    "etat": "a-venir",
+    "fr": "À venir",
+    "en": "Coming soon"
+   },
+   "ac": {
+    "etat": "a-venir",
+    "fr": "À venir",
+    "en": "Coming soon"
+   }
+  },
+  {
+   "nom": {
+    "fr": "Normandy",
+    "en": "Normandy"
+   },
+   "mpmm": {
+    "etat": "partiel",
+    "fr": "Terrains et places",
+    "en": "Airfields and parking"
+   },
+   "balises": {
+    "etat": "a-venir",
+    "fr": "À venir",
+    "en": "Coming soon"
+   },
+   "fond": {
+    "etat": "a-venir",
+    "fr": "À venir",
+    "en": "Coming soon"
+   },
+   "ac": {
+    "etat": "a-venir",
+    "fr": "À venir",
+    "en": "Coming soon"
+   }
+  },
+  {
+   "nom": {
+    "fr": "The Channel",
+    "en": "The Channel"
+   },
+   "mpmm": {
+    "etat": "partiel",
+    "fr": "Terrains et places",
+    "en": "Airfields and parking"
+   },
+   "balises": {
+    "etat": "a-venir",
+    "fr": "À venir",
+    "en": "Coming soon"
+   },
+   "fond": {
+    "etat": "a-venir",
+    "fr": "À venir",
+    "en": "Coming soon"
+   },
+   "ac": {
+    "etat": "a-venir",
+    "fr": "À venir",
+    "en": "Coming soon"
+   }
+  },
+  {
+   "nom": {
+    "fr": "Mariana Islands WWII",
+    "en": "Mariana Islands WWII"
+   },
+   "mpmm": {
+    "etat": "a-venir",
+    "fr": "À venir",
+    "en": "Coming soon"
+   },
+   "balises": {
+    "etat": "a-venir",
+    "fr": "À venir",
+    "en": "Coming soon"
+   },
+   "fond": {
+    "etat": "a-venir",
+    "fr": "À venir",
+    "en": "Coming soon"
+   },
+   "ac": {
+    "etat": "a-venir",
+    "fr": "À venir",
+    "en": "Coming soon"
+   }
+  }
+ ]
+}

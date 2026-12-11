@@ -1,0 +1,11 @@
+{
+  "maj": "2026-12-11T00:00:00Z",
+  "outils": {
+    "dcs-airfield-charts": {"date": "2026-12-08", "tag": "AC-V1.13.0", "url": "https://github.com/MirabelleBenou/dcs-airfield-charts/releases/tag/AC-V1.13.0"},
+    "dcs-mission-map": {"date": "2026-12-10", "tag": "MM-V1.1.0", "url": "https://github.com/MirabelleBenou/dcs-mission-map/releases/tag/MM-V1.1.0"},
+    "dcs-mission-plan": {"date": "2026-12-10", "tag": "MP-V2.3.0", "url": "https://github.com/MirabelleBenou/dcs-mission-plan/releases/tag/MP-V2.3.0"},
+    "dcs-mission-tools": {"date": "2026-12-09", "tag": "MT-V2.4.0", "url": "https://github.com/MirabelleBenou/dcs-mission-tools/releases/tag/MT-V2.4.0"},
+    "dcs-squadron-ready-room": {"date": "2026-12-10", "tag": "RR-V1.3.0", "url": "https://github.com/MirabelleBenou/dcs-squadron-ready-room/releases/tag/RR-V1.3.0"},
+    "dcs-squadron-ready-room-agent": {"date": "2026-12-08", "tag": "RRA-V1.1.0", "url": "https://github.com/MirabelleBenou/dcs-squadron-ready-room-agent/releases/tag/RRA-V1.1.0"}
+  }
+}

@@ -5,3 +5,35 @@
 **EN** — The hub of the Squadron Ready Room suite: free tools for DCS World, to prepare the mission, fly it and debrief it. The site: https://mirabellebenou.github.io/
 
 DCS World est une marque d'Eagle Dynamics ; ces outils n'en sont pas affiliés. · DCS World is a trademark of Eagle Dynamics; these tools are not affiliated with it.
+
+Licence / Licence : AGPL-3.0-or-later (voir / see `LICENSE`).
+
+## Structure · Layout
+
+Site statique, sans étape de build : du HTML, du CSS et du JavaScript écrits à la main, servis tels quels par GitHub Pages (branche `main`, racine). · Static site, no build step: hand-written HTML, CSS and JavaScript served as is by GitHub Pages (`main` branch, root).
+
+```
+index.html                 la page, bilingue FR/EN · the page, bilingual
+404.html                   page d'erreur · error page
+favicon.svg
+assets/css/site.css        styles
+assets/js/site.js          langue, versions, théâtres, tutoriels · language, versions, theatres, tutorials
+assets/img/                captures, insignes, image de partage · screenshots, badges, share image
+assets/fonts/              Oswald et Inter (licences OFL incluses) · Oswald and Inter (OFL licences included)
+data/versions.json         dernières versions des outils (écrit par l'action) · latest tool versions (written by the workflow)
+data/theatres.json         table des théâtres (tenue à la main) · theatres table (hand-maintained)
+data/tutoriels.json        vidéos de la section Tutoriels · videos of the Tutorials section
+.github/workflows/         versions.yml (versions), tests.yml (tests)
+.github/scripts/versions.py
+tests/                     python3 -m unittest
+```
+
+## Les versions · Versions
+
+**FR** — L'action `versions` tourne chaque jour à 05:17 UTC (et à la demande : onglet Actions, « Run workflow »). Pour chacun des six dépôts d'outils, elle lit la dernière release publiée, met à jour `data/versions.json` et ne commite que si un tag ou une date a changé (auteur : `github-actions[bot]`, message `versions: <tags>`). Un dépôt qui ne répond pas garde sa valeur précédente. La page lit ce fichier : aucune version n'est écrite en dur dans le HTML.
+
+**EN** — The `versions` workflow runs daily at 05:17 UTC (and on demand: Actions tab, “Run workflow”). For each of the six tool repositories it reads the latest published release, updates `data/versions.json`, and commits only if a tag or a date changed (author: `github-actions[bot]`, message `versions: <tags>`). A repository that fails to answer keeps its previous value. The page reads this file: no version is hard-coded in the HTML.
+
+## Tests
+
+`python3 -m unittest` (Playwright et Chromium pour la page · Playwright and Chromium for the page). Ils tournent sur un serveur local, jamais sur le réseau. · They run against a local server, never on the network.
