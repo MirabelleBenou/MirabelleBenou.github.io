@@ -13,6 +13,11 @@ The tools' versions and the latest releases shown on the site are updated every 
 
 ## Unreleased
 
+## HUB-V1.2.1 — 2026-12-11
+
+**One forum thread for the whole suite**
+- "Get in touch" links to the suite's single thread on the Eagle Dynamics forum.
+
 ## HUB-V1.2.0 — 2026-12-11
 
 **The theatres table says where the map tiles come from**

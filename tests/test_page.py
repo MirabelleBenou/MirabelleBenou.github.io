@@ -168,6 +168,10 @@ class PageTest(PageBase):
             href = "https://github.com/MirabelleBenou/%s/releases/latest" % repo
             self.assertEqual(page.locator('#outil-%s a[href="%s"]' % (card, href)).count(), 1, card)
 
+    def test_forum_thread_link(self):
+        page = self.open("fr")
+        self.assertEqual(page.locator('#contact a[href^="https://forum.dcs.world/topic/394848-"]').count(), 1)
+
     def test_demo_link(self):
         page = self.open("fr")
         self.assertEqual(page.locator('#outil-rr a').first.get_attribute("href"), DEMO)
