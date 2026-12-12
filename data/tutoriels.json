@@ -24,6 +24,18 @@
       "titre": {"fr": "La photo de reconnaissance", "en": "The reconnaissance photo"},
       "outil": {"fr": "Mission Plan · Recon Station", "en": "Mission Plan · Recon Station"},
       "youtube": {"fr": "30_YC05h_VM", "en": "wFXUU9shUlM"}
+    },
+    {
+      "id": "tuto-4-hq",
+      "titre": {"fr": "L'escadre et les vols du .miz", "en": "The wing and the .miz flights"},
+      "outil": {"fr": "Mission Plan · HQ", "en": "Mission Plan · HQ"},
+      "youtube": {"fr": "AJeEiQTjTA8", "en": "xRXviRfcZXM"}
+    },
+    {
+      "id": "tuto-5-mission-tools",
+      "titre": {"fr": "Retoucher le .miz sans l'éditeur", "en": "Editing the .miz without the editor"},
+      "outil": {"fr": "Mission Tools", "en": "Mission Tools"},
+      "youtube": {"fr": "kti8qy6PymE", "en": "RYoj5bWoJug"}
     }
   ]
 }

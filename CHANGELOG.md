@@ -13,6 +13,12 @@ The tools' versions and the latest releases shown on the site are updated every 
 
 ## Unreleased
 
+## HUB-V1.2.5 — 2026-12-12
+
+**Tutorials 4 and 5 in the Tutorials section; Syria map tiles complete**
+- "The wing and the .miz flights" (Mission Plan · HQ) and "Editing the .miz without the editor" (Mission Tools), in English and French: each language shows its own video.
+- Theatres table: Syria's F10 tiles are now ours for both Sat and Alt.
+
 ## HUB-V1.2.4 — 2026-12-11
 
 **Tutorial 3 in the Tutorials section**

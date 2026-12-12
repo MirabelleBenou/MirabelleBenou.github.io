@@ -11,9 +11,9 @@
     "en": "Complete"
    },
    "tuiles": {
-    "etat": "partiel",
-    "fr": "Sat : les nôtres (DCS 2.9.32) · Alt : Olympus, les nôtres en cours",
-    "en": "Sat: ours (DCS 2.9.32) · Alt: Olympus, ours in progress"
+    "etat": "complet",
+    "fr": "Sat et Alt : les nôtres (déc. 2026)",
+    "en": "Sat and Alt: ours (Dec 2026)"
    },
    "balises": {
     "etat": "complet",
