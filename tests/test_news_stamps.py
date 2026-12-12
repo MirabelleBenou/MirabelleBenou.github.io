@@ -260,7 +260,7 @@ class StampTest(PageBase):
 
     def test_shipped_values(self):
         expected = {"Syria": "complet", "Germany (Cold War)": "en-cours", "Caucasus": "en-cours", "Mariana Islands": "en-cours",
-                    "Persian Gulf": "en-cours", "Afghanistan": "a-venir", "Sinaï": "a-venir", "Sinai": "a-venir", "South Atlantic": "a-venir",
+                    "Persian Gulf": "a-venir", "Afghanistan": "a-venir", "Sinaï": "a-venir", "Sinai": "a-venir", "South Atlantic": "a-venir",
                     "Nevada": "a-venir", "Normandy": "a-venir", "Kola": "bloque", "The Channel": "bloque", "Iraq": "non-prevu",
                     "Mariana Islands WWII": "non-prevu"}
         data = load_json("data", "theatres.json")["theatres"]
