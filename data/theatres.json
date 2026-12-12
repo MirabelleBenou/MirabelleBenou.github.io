@@ -293,7 +293,7 @@
     "fr": "Persian Gulf",
     "en": "Persian Gulf"
    },
-   "global": "en-cours",
+   "global": "a-venir",
    "mpmm": {
     "etat": "partiel",
     "fr": "Terrains et places",
@@ -310,9 +310,9 @@
     "en": "To come"
    },
    "fond": {
-    "etat": "en-cours",
-    "fr": "Fabriqué, à valider",
-    "en": "Built, being checked"
+    "etat": "complet",
+    "fr": "Complet",
+    "en": "Complete"
    },
    "ac": {
     "etat": "a-venir",

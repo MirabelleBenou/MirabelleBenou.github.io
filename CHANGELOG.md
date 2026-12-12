@@ -18,6 +18,7 @@ The tools' versions and the latest releases shown on the site are updated every 
 **What's new can now carry hand-written news; theatres get an overall status stamp**
 - "What's new" and the banner at the top merge hand-written announcements (`data/annonces.json`) with the latest releases, newest first. The first announcement: Syria's F10 Alt and Sat tiles are complete.
 - Each theatre in the table carries a stamp beside its name: complete, in progress, coming, blocked or not planned, with a short legend under the table.
+- Theatres table: the Persian Gulf operations map background is complete.
 
 ## HUB-V1.2.5 — 2026-12-12
 
