@@ -19,6 +19,10 @@ EN_WORDS = ["The tools", "Thanks", "Latest news", "Get in touch", "Tutorials", "
             "Open", "Offline", "Coming soon", "Complete", "airfields", "Release notes"]
 
 
+def pick_lang(obj, lang):
+    return obj[lang]
+
+
 class QuietHandler(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a):
         pass
@@ -85,8 +89,11 @@ class PageTest(PageBase):
         self.assertEqual(rows.count(), 3)
         rows_text = [rows.nth(i).inner_text() for i in range(3)]
         all_tags = [v["tag"] for v in versions.values()]
+        annonces = json.load(open(os.path.join(ROOT, "data", "annonces.json"), encoding="utf-8"))["annonces"]
+        annonce_texts = [pick_lang(a["texte"], lang) for a in annonces]
         for t in rows_text:
-            self.assertTrue(any(tag in t for tag in all_tags), t)
+            # une ligne de release (un tag) ou une annonce ecrite a la main
+            self.assertTrue(any(tag in t for tag in all_tags) or any(a in t for a in annonce_texts), t)
         # table des theatres
         self.assertEqual(page.locator("#theatres-body tr").count(), 14)
         self.assertEqual(page.locator("#theatres-body tr").first.locator("td").count(), 5)
@@ -115,8 +122,16 @@ class PageTest(PageBase):
         tags = page.eval_on_selector_all("#news .row .w", "els => els.map(e => e.textContent)")
         versions = json.load(open(os.path.join(ROOT, "data", "versions.json"), encoding="utf-8"))["outils"]
         by_tag = {v["tag"]: v["date"] for v in versions.values()}
-        dates = [by_tag[[t for t in by_tag if t in x][0]] for x in tags]
-        self.assertEqual(dates, sorted(dates, reverse=True))
+        annonces = json.load(open(os.path.join(ROOT, "data", "annonces.json"), encoding="utf-8"))["annonces"]
+        by_text = {a["texte"]["en"]: a["date"] for a in annonces}
+
+        def day_of(x):
+            for k, d in list(by_tag.items()) + list(by_text.items()):
+                if k in x:
+                    return d[:10]
+            self.fail(x)
+        days = [day_of(x) for x in tags]
+        self.assertEqual(days, sorted(days, reverse=True))
 
     def test_language_resolution(self):
         page = self.open(None, locale="fr-FR")
@@ -187,8 +202,10 @@ class PageTest(PageBase):
         flash = page.locator("#newsflash")
         self.assertTrue(flash.is_visible())
         self.assertEqual(flash.get_attribute("href"), "#nouveautes")
-        first = page.locator("#news .row .w").first.text_content()
-        self.assertIn(first.strip(), " ".join(page.inner_text("#nf-text").split()))
+        flash_text = " ".join(page.inner_text("#nf-text").split())
+        self.assertIn("Cartes F10", flash_text)
+        self.assertIn("Syria : tuiles Alt et Sat complètes", flash_text)
+        self.assertIn("12 déc.", flash_text)
         self.assertEqual(page.locator('#nav a[href="#nouveautes"]').count(), 1)
         page.click("[data-set-lang=en]")
         self.assertIn("All the news", page.inner_text("#newsflash"))
@@ -237,7 +254,8 @@ class PageTest(PageBase):
 
 class NoVersionsTest(PageBase):
     def test_versions_404(self):
-        page = self.open("fr", routes={"**/data/versions.json": lambda r: r.fulfill(status=404, body="not found")})
+        page = self.open("fr", routes={"**/data/versions.json": lambda r: r.fulfill(status=404, body="not found"),
+                                       "**/data/annonces.json": lambda r: r.fulfill(status=404, body="not found")})
         self.assertEqual(page.locator("article.card").count(), 6)
         for i in range(6):
             meta = page.locator("article.card [data-repo]").nth(i)

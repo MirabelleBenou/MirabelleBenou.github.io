@@ -18,12 +18,23 @@
     en: "Six free, open-source tools for DCS World: plan the mission, fly it, debrief it."
   };
   var LABELS = {
-    fr: { notes: "Notes de version", watch: "Regarder sur YouTube", th: "Théâtre" },
-    en: { notes: "Release notes", watch: "Watch on YouTube", th: "Theatre" }
+    fr: { notes: "Notes de version", watch: "Regarder sur YouTube", th: "Théâtre", see: "Voir" },
+    en: { notes: "Release notes", watch: "Watch on YouTube", th: "Theatre", see: "See" }
   };
+  // tampon d'etat global d'un theatre (champ "global" de data/theatres.json)
+  var STAMPS = {
+    "complet": { fr: "COMPLET", en: "COMPLETE" },
+    "en-cours": { fr: "EN COURS", en: "IN PROGRESS" },
+    "a-venir": { fr: "À VENIR", en: "COMING" },
+    "bloque": { fr: "BLOQUÉ", en: "BLOCKED" },
+    "non-prevu": { fr: "NON PRÉVU", en: "NOT PLANNED" }
+  };
+  var LEGEND_STAMPS = ["complet", "en-cours", "a-venir"];
+  // liens permis dans une annonce : ancre de la page, site du hub, GitHub
+  var NEWS_HOSTS = ["mirabellebenou.github.io", "github.com"];
   var STORE_KEY = "hub-lang";
   var root = document.documentElement;
-  var state = { lang: "fr", versions: null, theatres: null, tutos: null };
+  var state = { lang: "fr", versions: null, annonces: null, theatres: null, tutos: null };
 
   root.className += " js";
 
@@ -109,37 +120,92 @@
     }
   }
 
+  // le jour (UTC) d'un element : la date telle quelle pour une annonce, le jour de publication pour une release
+  function dayOf(x) {
+    return x.kind === "release" ? new Date(x.time).toISOString().slice(0, 10) : x.date;
+  }
+
+  // annonces ecrites a la main (data/annonces.json) : une date (jour sans heure) et au moins un texte
+  function announcements() {
+    var out = [];
+    var a = state.annonces && state.annonces.annonces;
+    if (!Array.isArray(a)) return out;
+    a.forEach(function (x, i) {
+      if (!x || typeof x !== "object") return;
+      if (typeof x.date !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(x.date) || !parseDate(x.date)) return;
+      var nom = pick(x.nom, state.lang), texte = pick(x.texte, state.lang);
+      if (!nom && !texte) return;
+      out.push({ kind: "annonce", idx: i, date: x.date, name: nom, text: texte, link: newsLink(x.lien) });
+    });
+    return out;
+  }
+
+  // renvoie { href, external } ou null : ancre de la page, ou https:// du site ou de GitHub
+  function newsLink(u) {
+    if (typeof u !== "string") return null;
+    if (/^#[A-Za-z0-9_-]+$/.test(u)) return { href: u, external: false };
+    if (u.indexOf("https://") !== 0) return null;
+    try {
+      var p = new URL(u);
+      if (p.protocol === "https:" && NEWS_HOSTS.indexOf(p.hostname) !== -1 && !p.username && !p.password) {
+        return { href: p.href, external: true };
+      }
+    } catch (e) { /* adresse invalide */ }
+    return null;
+  }
+
+  function newsItems() {
+    var items = [];
+    entries().forEach(function (x) {
+      if (!parseDate(x.e.date)) return;
+      items.push({ kind: "release", idx: x.idx, date: x.e.date, time: parseDate(x.e.date).getTime(),
+                   name: x.name, text: x.e.tag, url: safeUrl(x.e.url, "https://github.com/") });
+    });
+    items = items.concat(announcements());
+    items.sort(function (a, b) {
+      // d'abord le jour (UTC), le plus recent en tete ; a egalite de jour, la release avant l'annonce
+      var da = dayOf(a), db = dayOf(b);
+      if (da !== db) return da < db ? 1 : -1;
+      if (a.kind !== b.kind) return a.kind === "release" ? -1 : 1;
+      if (a.kind === "release" && a.time !== b.time) return b.time - a.time;
+      return a.idx - b.idx;
+    });
+    return items.slice(0, 3);
+  }
+
   function renderNews() {
     var box = document.getElementById("news");
     var empty = document.getElementById("news-empty");
     box.textContent = "";
-    var list = entries().filter(function (x) { return parseDate(x.e.date); });
-    list.sort(function (a, b) {
-      var diff = parseDate(b.e.date) - parseDate(a.e.date);
-      return diff !== 0 ? diff : a.idx - b.idx;
-    });
-    list = list.slice(0, 3);
+    var list = newsItems();
     empty.hidden = list.length > 0;
     var flash = document.getElementById("newsflash");
     if (flash) {
       flash.hidden = list.length === 0;
       if (list.length) {
-        var f = list[0], fd = fmtDate(f.e.date, state.lang, false);
-        document.getElementById("nf-text").textContent = f.name + " " + f.e.tag + (fd ? " · " + fd : "");
+        var f = list[0], fd = fmtDate(f.date, state.lang, false);
+        var ft = f.kind === "release" ? f.name + " " + f.text : [f.name, f.text].filter(Boolean).join(" \u2014 ");
+        document.getElementById("nf-text").textContent = ft + (fd ? " \u00b7 " + fd : "");
       }
     }
     list.forEach(function (x) {
       var row = el("div", "row");
-      row.appendChild(el("span", "d", fmtDate(x.e.date, state.lang, true)));
+      row.appendChild(el("span", "d", fmtDate(x.date, state.lang, true)));
       var w = el("span", "w");
-      w.appendChild(el("strong", null, x.name));
-      w.appendChild(document.createTextNode(" " + x.e.tag));
+      if (x.name) w.appendChild(el("strong", null, x.name));
+      if (x.text) w.appendChild(document.createTextNode((x.name ? " " : "") + x.text));
       row.appendChild(w);
-      var url = safeUrl(x.e.url, "https://github.com/");
-      if (url) {
-        var a = el("a", null, LABELS[state.lang].notes);
-        a.href = url; a.target = "_blank"; a.rel = "noopener";
-        row.appendChild(a);
+      if (x.kind === "release") {
+        if (x.url) {
+          var a = el("a", null, LABELS[state.lang].notes);
+          a.href = x.url; a.target = "_blank"; a.rel = "noopener";
+          row.appendChild(a);
+        }
+      } else if (x.link) {
+        var b = el("a", null, LABELS[state.lang].see);
+        b.href = x.link.href;
+        if (x.link.external) { b.target = "_blank"; b.rel = "noopener"; }
+        row.appendChild(b);
       }
       box.appendChild(row);
     });
@@ -150,10 +216,14 @@
     body.textContent = "";
     var rows = state.theatres && (Array.isArray(state.theatres) ? state.theatres : state.theatres.theatres);
     if (!Array.isArray(rows)) return;
+    var stamped = 0;
     rows.forEach(function (r) {
       var tr = document.createElement("tr");
-      var th = el("th", null, pick(r.nom, state.lang));
+      var th = document.createElement("th");
       th.scope = "row";
+      th.appendChild(el("span", "tn", pick(r.nom, state.lang)));
+      var stamp = makeStamp(r.global);
+      if (stamp) { th.appendChild(document.createTextNode(" ")); th.appendChild(stamp); stamped++; }
       tr.appendChild(th);
       ["mpmm", "tuiles", "balises", "fond", "ac"].forEach(function (k) {
         var c = r[k] || {};
@@ -165,6 +235,26 @@
         tr.appendChild(td);
       });
       body.appendChild(tr);
+    });
+    renderLegend(stamped > 0);
+  }
+
+  // tampon d'etat global ; valeur absente ou inconnue : pas de tampon
+  function makeStamp(g) {
+    if (typeof g !== "string" || !Object.prototype.hasOwnProperty.call(STAMPS, g)) return null;
+    return el("span", "stamp stamp-" + g, STAMPS[g][state.lang]);
+  }
+
+  function renderLegend(show) {
+    var box = document.getElementById("stamp-legend");
+    if (!box) return;
+    var items = document.getElementById("stamp-legend-items");
+    items.textContent = "";
+    box.hidden = !show;
+    if (!show) return;
+    LEGEND_STAMPS.forEach(function (g, i) {
+      if (i) items.appendChild(document.createTextNode(" "));
+      items.appendChild(makeStamp(g));
     });
   }
 
@@ -259,6 +349,7 @@
 
     if (typeof fetch !== "function") return;
     getJson("data/versions.json").then(function (d) { state.versions = d; renderMeta(); renderNews(); });
+    getJson("data/annonces.json").then(function (d) { state.annonces = d; renderNews(); });
     getJson("data/theatres.json").then(function (d) { state.theatres = d; renderTheatres(); });
     getJson("data/tutoriels.json").then(function (d) { state.tutos = d; renderTutos(); });
   }

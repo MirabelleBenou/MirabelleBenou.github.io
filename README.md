@@ -17,11 +17,12 @@ index.html                 la page, bilingue FR/EN · the page, bilingual
 404.html                   page d'erreur · error page
 favicon.svg
 assets/css/site.css        styles
-assets/js/site.js          langue, versions, théâtres, tutoriels · language, versions, theatres, tutorials
+assets/js/site.js          langue, versions, annonces, théâtres, tutoriels · language, versions, announcements, theatres, tutorials
 assets/img/                captures, insignes, image de partage · screenshots, badges, share image
 assets/fonts/              Oswald et Inter (licences OFL incluses) · Oswald and Inter (OFL licences included)
 data/versions.json         dernières versions des outils (écrit par l'action) · latest tool versions (written by the workflow)
-data/theatres.json         table des théâtres (tenue à la main) · theatres table (hand-maintained)
+data/annonces.json         nouveautés écrites à la main · hand-written news
+data/theatres.json         table des théâtres et tampon d'état (tenue à la main) · theatres table and status stamps (hand-maintained)
 data/tutoriels.json        vidéos de la section Tutoriels · videos of the Tutorials section
 .github/workflows/         versions.yml (versions), tests.yml (tests)
 .github/scripts/versions.py
@@ -33,6 +34,12 @@ tests/                     python3 -m unittest
 **FR** — L'action `versions` tourne chaque jour à 05:17 UTC (et à la demande : onglet Actions, « Run workflow »). Pour chacun des six dépôts d'outils, elle lit la dernière release publiée, met à jour `data/versions.json` et ne commite que si un tag ou une date a changé (auteur : `github-actions[bot]`, message `versions: <tags>`). Un dépôt qui ne répond pas garde sa valeur précédente. La page lit ce fichier : aucune version n'est écrite en dur dans le HTML.
 
 **EN** — The `versions` workflow runs daily at 05:17 UTC (and on demand: Actions tab, “Run workflow”). For each of the six tool repositories it reads the latest published release, updates `data/versions.json`, and commits only if a tag or a date changed (author: `github-actions[bot]`, message `versions: <tags>`). A repository that fails to answer keeps its previous value. The page reads this file: no version is hard-coded in the HTML.
+
+## Les annonces et les tampons · Announcements and stamps
+
+**FR** — `data/annonces.json` (écrit à la main, jamais touché par l'action) : `{"annonces": [{"date": "AAAA-MM-JJ", "nom": {"fr", "en"}, "texte": {"fr", "en"}, "lien": "#ancre"}]}`. Les annonces se mêlent aux releases dans « Dernières nouveautés » et dans le bandeau (la plus récente en tête ; à jour égal, la release d'abord). `lien` est facultatif : une ancre de la page ou une adresse `https://` de ce site ou de GitHub ; tout autre lien est ignoré. Dans `data/theatres.json`, le champ `global` de chaque théâtre (`complet`, `en-cours`, `a-venir`, `bloque`, `non-prevu`) donne le tampon à côté du nom ; sans champ ou avec une valeur inconnue, pas de tampon.
+
+**EN** — `data/annonces.json` (hand-written, never touched by the workflow): `{"annonces": [{"date": "YYYY-MM-DD", "nom": {"fr", "en"}, "texte": {"fr", "en"}, "lien": "#anchor"}]}`. Announcements are merged with the releases in “Latest news” and in the banner (newest first; on the same day the release comes first). `lien` is optional: an anchor of the page or an `https://` address of this site or of GitHub; any other link is ignored. In `data/theatres.json`, each theatre's `global` field (`complet`, `en-cours`, `a-venir`, `bloque`, `non-prevu`) gives the stamp beside the name; no field, or an unknown value, means no stamp.
 
 ## Tests
 

@@ -5,6 +5,7 @@
     "fr": "Syria",
     "en": "Syria"
    },
+   "global": "complet",
    "mpmm": {
     "etat": "complet",
     "fr": "Complet",
@@ -36,6 +37,7 @@
     "fr": "Germany (Cold War)",
     "en": "Germany (Cold War)"
    },
+   "global": "en-cours",
    "mpmm": {
     "etat": "complet",
     "fr": "Complet, DCS 2.9.32",
@@ -67,6 +69,7 @@
     "fr": "Caucasus",
     "en": "Caucasus"
    },
+   "global": "en-cours",
    "mpmm": {
     "etat": "complet",
     "fr": "Complet",
@@ -98,6 +101,7 @@
     "fr": "Afghanistan",
     "en": "Afghanistan"
    },
+   "global": "a-venir",
    "mpmm": {
     "etat": "partiel",
     "fr": "Terrains et places",
@@ -129,6 +133,7 @@
     "fr": "Sinaï",
     "en": "Sinai"
    },
+   "global": "a-venir",
    "mpmm": {
     "etat": "partiel",
     "fr": "Terrains et places",
@@ -160,6 +165,7 @@
     "fr": "Kola",
     "en": "Kola"
    },
+   "global": "bloque",
    "mpmm": {
     "etat": "partiel",
     "fr": "Terrains et places",
@@ -191,6 +197,7 @@
     "fr": "Mariana Islands",
     "en": "Mariana Islands"
    },
+   "global": "en-cours",
    "mpmm": {
     "etat": "partiel",
     "fr": "Terrains et places",
@@ -222,6 +229,7 @@
     "fr": "South Atlantic",
     "en": "South Atlantic"
    },
+   "global": "a-venir",
    "mpmm": {
     "etat": "partiel",
     "fr": "Terrains et places",
@@ -253,6 +261,7 @@
     "fr": "Nevada",
     "en": "Nevada"
    },
+   "global": "a-venir",
    "mpmm": {
     "etat": "partiel",
     "fr": "Terrains et places",
@@ -284,6 +293,7 @@
     "fr": "Persian Gulf",
     "en": "Persian Gulf"
    },
+   "global": "en-cours",
    "mpmm": {
     "etat": "partiel",
     "fr": "Terrains et places",
@@ -315,6 +325,7 @@
     "fr": "Normandy",
     "en": "Normandy"
    },
+   "global": "a-venir",
    "mpmm": {
     "etat": "partiel",
     "fr": "Terrains et places",
@@ -346,6 +357,7 @@
     "fr": "The Channel",
     "en": "The Channel"
    },
+   "global": "bloque",
    "mpmm": {
     "etat": "partiel",
     "fr": "Terrains et places",
@@ -377,6 +389,7 @@
     "fr": "Iraq",
     "en": "Iraq"
    },
+   "global": "non-prevu",
    "mpmm": {
     "etat": "non-prevu",
     "fr": "Non prévu",
@@ -408,6 +421,7 @@
     "fr": "Mariana Islands WWII",
     "en": "Mariana Islands WWII"
    },
+   "global": "non-prevu",
    "mpmm": {
     "etat": "non-prevu",
     "fr": "Non prévu",

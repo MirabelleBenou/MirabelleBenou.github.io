@@ -1,0 +1,16 @@
+{
+ "annonces": [
+  {
+   "date": "2026-12-12",
+   "nom": {
+    "fr": "Cartes F10",
+    "en": "F10 maps"
+   },
+   "texte": {
+    "fr": "Syria : tuiles Alt et Sat complètes",
+    "en": "Syria: Alt and Sat tiles complete"
+   },
+   "lien": "#theatres"
+  }
+ ]
+}
