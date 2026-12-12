@@ -13,6 +13,12 @@ The tools' versions and the latest releases shown on the site are updated every 
 
 ## Unreleased
 
+## HUB-V1.4.0 — 2026-12-12
+
+**Announcements can carry a second line; the new Airfield Charts are announced**
+- A hand-written announcement may add a second line (`suite`), shown under it in "What's new"; the banner at the top stays on one line.
+- New announcement: new charts for Germany CW and Syria (Airfield Charts AC-V1.14.1): helicopter approaches redone, shelters read from the game, H1, H2… marks at runway accesses.
+
 ## HUB-V1.3.0 — 2026-12-12
 
 **What's new can now carry hand-written news; theatres get an overall status stamp**

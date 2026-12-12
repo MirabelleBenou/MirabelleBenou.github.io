@@ -133,9 +133,9 @@
     a.forEach(function (x, i) {
       if (!x || typeof x !== "object") return;
       if (typeof x.date !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(x.date) || !parseDate(x.date)) return;
-      var nom = pick(x.nom, state.lang), texte = pick(x.texte, state.lang);
+      var nom = pick(x.nom, state.lang), texte = pick(x.texte, state.lang), suite = pick(x.suite, state.lang);
       if (!nom && !texte) return;
-      out.push({ kind: "annonce", idx: i, date: x.date, name: nom, text: texte, link: newsLink(x.lien) });
+      out.push({ kind: "annonce", idx: i, date: x.date, name: nom, text: texte, more: suite, link: newsLink(x.lien) });
     });
     return out;
   }
@@ -194,6 +194,8 @@
       var w = el("span", "w");
       if (x.name) w.appendChild(el("strong", null, x.name));
       if (x.text) w.appendChild(document.createTextNode((x.name ? " " : "") + x.text));
+      // une annonce peut porter une seconde ligne (suite), en bas seulement : le bandeau du haut reste sur une ligne
+      if (x.more) w.appendChild(el("span", "l2", x.more));
       row.appendChild(w);
       if (x.kind === "release") {
         if (x.url) {

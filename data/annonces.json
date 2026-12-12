@@ -3,6 +3,22 @@
   {
    "date": "2026-12-12",
    "nom": {
+    "fr": "Airfield Charts",
+    "en": "Airfield Charts"
+   },
+   "texte": {
+    "fr": "nouveaux charts Germany CW et Syria",
+    "en": "new charts for Germany CW and Syria"
+   },
+   "suite": {
+    "fr": "Approches hélicoptère refaites, abris lus dans le jeu, repères H1, H2… aux accès de piste.",
+    "en": "Helicopter approaches redone, shelters read from the game, H1, H2… marks at runway accesses."
+   },
+   "lien": "https://mirabellebenou.github.io/dcs-airfield-charts/"
+  },
+  {
+   "date": "2026-12-12",
+   "nom": {
     "fr": "Cartes F10",
     "en": "F10 maps"
    },

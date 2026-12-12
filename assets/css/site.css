@@ -140,6 +140,7 @@ html[lang="fr"] [data-l="en"],html[lang="en"] [data-l="fr"]{display:none!importa
 .row{display:flex;flex-wrap:wrap;gap:6px 20px;padding:16px 0;border-bottom:1px solid var(--line);align-items:baseline}
 .row .d{flex:0 0 130px;font-weight:600;color:#7A5F18}
 .row .w{flex:1 1 280px}
+.row .w .l2{display:block;margin-top:4px;color:var(--ink2)}
 .row a{font-weight:600}
 
 /* footer */

@@ -65,33 +65,70 @@ def rows(page):
 
 
 class NewsTest(PageBase):
-    def test_shipped_announcement_is_the_syria_one(self):
-        data = load_json("data", "annonces.json")
-        self.assertEqual(data, {"annonces": [{
+    def test_shipped_announcements_charts_then_syria(self):
+        data = load_json("data", "annonces.json")["annonces"]
+        self.assertEqual(len(data), 2)
+        self.assertEqual(data[1], {
             "date": "2026-12-12",
             "nom": {"fr": "Cartes F10", "en": "F10 maps"},
             "texte": {"fr": "Syria : tuiles Alt et Sat complètes", "en": "Syria: Alt and Sat tiles complete"},
-            "lien": "#theatres"}]})
+            "lien": "#theatres"})
+        ch = data[0]
+        self.assertEqual(ch["date"], "2026-12-12")
+        self.assertEqual(ch["nom"], {"fr": "Airfield Charts", "en": "Airfield Charts"})
+        self.assertEqual(ch["lien"], "https://mirabellebenou.github.io/dcs-airfield-charts/")
         page = self.open("fr")
         first = page.locator("#news .row").first
         self.assertEqual(first.locator(".d").inner_text(), "12 déc. 2026")
-        self.assertEqual(first.locator("strong").inner_text(), "Cartes F10")
-        self.assertIn("Syria : tuiles Alt et Sat complètes", first.locator(".w").inner_text())
+        self.assertEqual(first.locator("strong").inner_text(), "Airfield Charts")
+        self.assertIn(ch["texte"]["fr"], first.locator(".w").inner_text())
+        # en bas, la suite sur sa propre ligne, sous le nom et le texte
+        l2 = first.locator(".w .l2")
+        self.assertEqual(l2.inner_text(), ch["suite"]["fr"])
+        top = first.locator("strong").bounding_box()["y"]
+        self.assertGreater(l2.bounding_box()["y"], top + 5)
         link = first.locator("a")
         self.assertEqual(link.inner_text(), "Voir")
-        self.assertEqual(link.get_attribute("href"), "#theatres")
-        self.assertIsNone(link.get_attribute("target"))
+        self.assertEqual(link.get_attribute("href"), ch["lien"])
+        self.assertEqual(link.get_attribute("target"), "_blank")
+        second = page.locator("#news .row").nth(1)
+        self.assertEqual(second.locator("strong").inner_text(), "Cartes F10")
+        self.assertEqual(second.locator(".l2").count(), 0)
         page.click("[data-set-lang=en]")
         first = page.locator("#news .row").first
         self.assertEqual(first.locator(".d").inner_text(), "12 Dec 2026")
-        self.assertEqual(first.locator("strong").inner_text(), "F10 maps")
-        self.assertIn("Syria: Alt and Sat tiles complete", first.locator(".w").inner_text())
+        self.assertIn(ch["texte"]["en"], first.locator(".w").inner_text())
+        self.assertEqual(first.locator(".l2").inner_text(), ch["suite"]["en"])
         self.assertEqual(first.locator("a").inner_text(), "See")
-        # le bandeau suit l'annonce la plus recente, dans la langue courante
+        # le bandeau du haut : l'annonce la plus recente, sur une ligne, sans la suite
         flash = " ".join(page.inner_text("#nf-text").split())
-        self.assertIn("F10 maps", flash)
-        self.assertIn("Syria: Alt and Sat tiles complete", flash)
+        self.assertIn("Airfield Charts", flash)
+        self.assertIn(ch["texte"]["en"], flash)
+        self.assertNotIn(ch["suite"]["en"], flash)
         self.assertEqual(page.locator("#newsflash").get_attribute("href"), "#nouveautes")
+
+    def test_second_line_bottom_only_and_optional(self):
+        a = annonce("2026-12-11", "Two", "lines")
+        a["suite"] = {"fr": "suite FR", "en": "more EN"}
+        ann = {"annonces": [a, annonce("2026-12-11", "One", "line")]}
+        for lang, txt in (("fr", "suite FR"), ("en", "more EN")):
+            page = self.open(lang, routes=routes(versions(), ann))
+            self.assertEqual(page.locator("#news .row").first.locator(".l2").inner_text(), txt)
+            self.assertEqual(page.locator("#news .row").nth(1).locator(".l2").count(), 0)
+            self.assertNotIn(txt, page.inner_text("#nf-text"))
+            self.assertEqual(self.errors, [])
+        # une langue absente prend l'autre ; une suite vide ne fait pas de ligne
+        a["suite"] = {"en": "only EN"}
+        page = self.open("fr", routes=routes(versions(), {"annonces": [a]}))
+        self.assertEqual(page.locator("#news .row").first.locator(".l2").inner_text(), "only EN")
+        a["suite"] = {"fr": "", "en": ""}
+        page = self.open("en", routes=routes(versions(), {"annonces": [a]}))
+        self.assertEqual(page.locator("#news .l2").count(), 0)
+        # du texte, jamais du HTML
+        a["suite"] = {"en": "<b>bold</b>"}
+        page = self.open("en", routes=routes(versions(), {"annonces": [a]}))
+        self.assertEqual(page.locator("#news .l2").inner_text(), "<b>bold</b>")
+        self.assertEqual(page.locator("#news .l2 b").count(), 0)
 
     def test_merge_and_sort(self):
         ann = {"annonces": [
@@ -143,7 +180,7 @@ class NewsTest(PageBase):
         # releases absentes : l'annonce seule suffit au bandeau
         page = self.open("fr", routes={"**/data/versions.json": lambda r: r.fulfill(status=404, body="x")})
         self.assertTrue(page.locator("#newsflash").is_visible())
-        self.assertEqual(page.locator("#news .row").count(), 1)
+        self.assertEqual(page.locator("#news .row").count(), 2)
         self.assertFalse(page.locator("#news-empty").is_visible())
 
     def test_missing_empty_or_broken_announcements_change_nothing(self):
