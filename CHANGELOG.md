@@ -13,6 +13,12 @@ The tools' versions and the latest releases shown on the site are updated every 
 
 ## Unreleased
 
+## HUB-V1.5.0 — 2026-12-13
+
+**An announcement can group releases; Mission Plan and Mission Map announced on one line**
+- A hand-written announcement may list release tags (`remplace`): those releases no longer get a line of their own in "What's new"; the versions table still shows them.
+- New announcement, on one line: Mission Plan MP-V2.4.0 and Mission Map MM-V1.2.0: coordinates of any point of the map, and fixes.
+
 ## HUB-V1.4.0 — 2026-12-12
 
 **Announcements can carry a second line; the new Airfield Charts are announced**

@@ -1,6 +1,22 @@
 {
  "annonces": [
   {
+   "date": "2026-12-13",
+   "nom": {
+    "fr": "Mission Plan et Mission Map",
+    "en": "Mission Plan and Mission Map"
+   },
+   "texte": {
+    "fr": "coordonnées et correctifs",
+    "en": "coordinates and fixes"
+   },
+   "lien": "https://github.com/MirabelleBenou/dcs-mission-plan/releases/tag/MP-V2.4.0",
+   "remplace": [
+    "MP-V2.4.0",
+    "MM-V1.2.0"
+   ]
+  },
+  {
    "date": "2026-12-12",
    "nom": {
     "fr": "Airfield Charts",

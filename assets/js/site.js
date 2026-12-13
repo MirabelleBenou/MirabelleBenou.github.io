@@ -154,10 +154,26 @@
     return null;
   }
 
+  // les tags des releases qu'une annonce valide regroupe (champ "remplace") : elles ne font plus de ligne a part
+  function replacedTags() {
+    var out = {};
+    var a = state.annonces && state.annonces.annonces;
+    if (!Array.isArray(a)) return out;
+    var ok = {};
+    announcements().forEach(function (x) { ok[x.idx] = true; });
+    a.forEach(function (x, i) {
+      if (!ok[i] || !Array.isArray(x.remplace)) return;
+      x.remplace.forEach(function (t) { if (typeof t === "string" && t) out[t] = true; });
+    });
+    return out;
+  }
+
   function newsItems() {
     var items = [];
+    var replaced = replacedTags();
     entries().forEach(function (x) {
       if (!parseDate(x.e.date)) return;
+      if (replaced[x.e.tag]) return;
       items.push({ kind: "release", idx: x.idx, date: x.e.date, time: parseDate(x.e.date).getTime(),
                    name: x.name, text: x.e.tag, url: safeUrl(x.e.url, "https://github.com/") });
     });

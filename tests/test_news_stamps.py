@@ -65,8 +65,54 @@ def rows(page):
 
 
 class NewsTest(PageBase):
-    def test_shipped_announcements_charts_then_syria(self):
+    def test_shipped_mp_mm_announcement_groups_its_releases(self):
         data = load_json("data", "annonces.json")["annonces"]
+        mm = data[0]
+        self.assertEqual(mm["date"], "2026-12-13")
+        self.assertEqual(mm["remplace"], ["MP-V2.4.0", "MM-V1.2.0"])
+        self.assertEqual(mm["lien"], "https://github.com/MirabelleBenou/dcs-mission-plan/releases/tag/MP-V2.4.0")
+        self.assertNotIn("suite", mm)
+        # le lendemain, l'action ajoute les deux releases du 13 : elles ne font pas de ligne a part
+        vers = versions(**{
+            "dcs-mission-plan": release("MP-V2.4.0", "2026-12-13T16:00:00Z"),
+            "dcs-mission-map": release("MM-V1.2.0", "2026-12-13T16:30:00Z")})
+        for lang in ("fr", "en"):
+            page = self.open(lang, routes=routes(vers))
+            r = rows(page)
+            self.assertIn(mm["nom"][lang], r[0])
+            self.assertIn(mm["texte"][lang], r[0])
+            self.assertFalse(any("MP-V2.4.0" in x or "MM-V1.2.0" in x for x in r))
+            self.assertEqual(page.locator("#news .row").first.locator(".l2").count(), 0)
+            flash = " ".join(page.inner_text("#nf-text").split())
+            self.assertIn(mm["nom"][lang], flash)
+            self.assertNotIn("MP-V2.4.0", flash)
+            # le tableau des versions, lui, montre toujours les deux releases
+            self.assertIn("MP-V2.4.0", page.inner_text("body"))
+            self.assertIn("MM-V1.2.0", page.inner_text("body"))
+            self.assertEqual(self.errors, [])
+
+    def test_replaced_releases_only_by_a_valid_announcement(self):
+        vers = versions()
+        good = annonce("2026-12-11", "Grouped", "both")
+        good["remplace"] = ["MP-V9.0.0", "RR-V9.0.0", 7, ""]
+        page = self.open("en", routes=routes(vers, {"annonces": [good]}))
+        r = rows(page)
+        self.assertFalse(any("MP-V9.0.0" in x or "RR-V9.0.0" in x for x in r))
+        self.assertTrue(any("MM-V9.0.0" in x for x in r))
+        self.assertEqual(self.errors, [])
+        # une annonce invalide (sans date) ne cache rien
+        bad = {"nom": {"en": "No date"}, "remplace": ["MP-V9.0.0"]}
+        page = self.open("en", routes=routes(vers, {"annonces": [bad]}))
+        self.assertTrue(any("MP-V9.0.0" in x for x in rows(page)))
+        # remplace qui n'est pas une liste : ignore
+        odd = annonce("2026-12-11", "Odd", "x")
+        odd["remplace"] = "MP-V9.0.0"
+        page = self.open("en", routes=routes(vers, {"annonces": [odd]}))
+        self.assertTrue(any("MP-V9.0.0" in x for x in rows(page)))
+        self.assertEqual(self.errors, [])
+
+    def test_shipped_announcements_charts_then_syria(self):
+        data = load_json("data", "annonces.json")["annonces"][1:]
         self.assertEqual(len(data), 2)
         self.assertEqual(data[1], {
             "date": "2026-12-12",
@@ -77,8 +123,8 @@ class NewsTest(PageBase):
         self.assertEqual(ch["date"], "2026-12-12")
         self.assertEqual(ch["nom"], {"fr": "Airfield Charts", "en": "Airfield Charts"})
         self.assertEqual(ch["lien"], "https://mirabellebenou.github.io/dcs-airfield-charts/")
-        page = self.open("fr")
-        first = page.locator("#news .row").first
+        page = self.open("fr", routes=routes(versions()))
+        first = page.locator("#news .row").nth(1)
         self.assertEqual(first.locator(".d").inner_text(), "12 déc. 2026")
         self.assertEqual(first.locator("strong").inner_text(), "Airfield Charts")
         self.assertIn(ch["texte"]["fr"], first.locator(".w").inner_text())
@@ -91,19 +137,17 @@ class NewsTest(PageBase):
         self.assertEqual(link.inner_text(), "Voir")
         self.assertEqual(link.get_attribute("href"), ch["lien"])
         self.assertEqual(link.get_attribute("target"), "_blank")
-        second = page.locator("#news .row").nth(1)
+        second = page.locator("#news .row").nth(2)
         self.assertEqual(second.locator("strong").inner_text(), "Cartes F10")
         self.assertEqual(second.locator(".l2").count(), 0)
         page.click("[data-set-lang=en]")
-        first = page.locator("#news .row").first
+        first = page.locator("#news .row").nth(1)
         self.assertEqual(first.locator(".d").inner_text(), "12 Dec 2026")
         self.assertIn(ch["texte"]["en"], first.locator(".w").inner_text())
         self.assertEqual(first.locator(".l2").inner_text(), ch["suite"]["en"])
         self.assertEqual(first.locator("a").inner_text(), "See")
-        # le bandeau du haut : l'annonce la plus recente, sur une ligne, sans la suite
+        # le bandeau du haut : une ligne, jamais la suite
         flash = " ".join(page.inner_text("#nf-text").split())
-        self.assertIn("Airfield Charts", flash)
-        self.assertIn(ch["texte"]["en"], flash)
         self.assertNotIn(ch["suite"]["en"], flash)
         self.assertEqual(page.locator("#newsflash").get_attribute("href"), "#nouveautes")
 
@@ -180,7 +224,8 @@ class NewsTest(PageBase):
         # releases absentes : l'annonce seule suffit au bandeau
         page = self.open("fr", routes={"**/data/versions.json": lambda r: r.fulfill(status=404, body="x")})
         self.assertTrue(page.locator("#newsflash").is_visible())
-        self.assertEqual(page.locator("#news .row").count(), 2)
+        shipped = len(load_json("data", "annonces.json")["annonces"])
+        self.assertEqual(page.locator("#news .row").count(), min(3, shipped))
         self.assertFalse(page.locator("#news-empty").is_visible())
 
     def test_missing_empty_or_broken_announcements_change_nothing(self):
