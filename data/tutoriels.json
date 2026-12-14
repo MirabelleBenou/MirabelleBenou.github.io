@@ -36,6 +36,12 @@
       "titre": {"fr": "Retoucher le .miz sans l'éditeur", "en": "Editing the .miz without the editor"},
       "outil": {"fr": "Mission Tools", "en": "Mission Tools"},
       "youtube": {"fr": "kti8qy6PymE", "en": "RYoj5bWoJug"}
+    },
+    {
+      "id": "tuto-6-ready-room",
+      "titre": {"fr": "Planifier la mission", "en": "Planning the mission"},
+      "outil": {"fr": "Ready Room", "en": "Ready Room"},
+      "youtube": {"fr": "b9Y_t775ApM", "en": "PDO5zaAQuh0"}
     }
   ]
 }

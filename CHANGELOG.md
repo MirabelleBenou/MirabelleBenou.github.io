@@ -13,6 +13,11 @@ The tools' versions and the latest releases shown on the site are updated every 
 
 ## Unreleased
 
+## HUB-V1.5.1 — 2026-12-14
+
+**Tutorial 6 in the Tutorials section**
+- "Planning the mission" (Ready Room): create the event, share the Mission Plan work with it, post it on Discord; in English and French, each language shows its own video.
+
 ## HUB-V1.5.0 — 2026-12-13
 
 **An announcement can group releases; Mission Plan and Mission Map announced on one line**
