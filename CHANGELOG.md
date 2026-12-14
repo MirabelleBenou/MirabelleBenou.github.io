@@ -13,6 +13,12 @@ The tools' versions and the latest releases shown on the site are updated every 
 
 ## Unreleased
 
+## HUB-V1.5.2 — 2026-12-14
+
+**Tutorial 7 in the Tutorials section**
+- "Building your flight and the flight package" (Mission Plan · Flight Configurator), in English and French: each language shows its own video.
+- Tests: the Mission Plan tile date is read from `data/versions.json` instead of being written in the test.
+
 ## HUB-V1.5.1 — 2026-12-14
 
 **Tutorial 6 in the Tutorials section**

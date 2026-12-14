@@ -42,6 +42,12 @@
       "titre": {"fr": "Planifier la mission", "en": "Planning the mission"},
       "outil": {"fr": "Ready Room", "en": "Ready Room"},
       "youtube": {"fr": "b9Y_t775ApM", "en": "PDO5zaAQuh0"}
+    },
+    {
+      "id": "tuto-7-flight-configurator",
+      "titre": {"fr": "Composer son vol et le paquet de vol", "en": "Building your flight and the flight package"},
+      "outil": {"fr": "Mission Plan · Flight Configurator", "en": "Mission Plan · Flight Configurator"},
+      "youtube": {"fr": "f9otEsOrQg0", "en": "qW0t3BZJj7w"}
     }
   ]
 }
