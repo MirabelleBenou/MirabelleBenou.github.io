@@ -1,3 +1,4 @@
+import datetime
 import functools
 import http.server
 import json
@@ -10,6 +11,8 @@ from urllib.parse import urlparse
 from playwright.sync_api import sync_playwright
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+MOIS_EN = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sept", "Oct", "Nov", "Dec"]
+MOIS_FR = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."]
 DEMO = "https://readyroom-demo.tail777510.ts.net/"
 SECTIONS = ["accueil", "cycle", "outils", "commencer", "tutoriels", "theatres", "nouveautes", "contact", "merci"]
 # mots temoins : propres a l'autre langue
@@ -141,6 +144,12 @@ class PageTest(PageBase):
         page = self.open("fr", locale="en-US")
         self.assertEqual(page.eval_on_selector("html", "e => e.lang"), "fr")
 
+    def jour_mission_plan(self):
+        # la date de la tuile se lit dans data/versions.json, mise à jour par le workflow versions
+        with open(os.path.join(ROOT, "data", "versions.json"), encoding="utf-8") as f:
+            iso = json.load(f)["outils"]["dcs-mission-plan"]["date"]
+        return datetime.date.fromisoformat(iso[:10])
+
     def test_toggle_without_reload(self):
         page = self.open("fr")
         page.evaluate("window.__marker = 42")
@@ -151,10 +160,11 @@ class PageTest(PageBase):
         self.assertNotEqual(page.title(), title_fr)
         self.assertIn("The tools", page.inner_text("body"))
         self.assertNotIn("Les outils", page.inner_text("body"))
-        self.assertIn("10 Dec", page.inner_text("#outil-mp"))
+        jour = self.jour_mission_plan()
+        self.assertIn("%d %s" % (jour.day, MOIS_EN[jour.month - 1]), page.inner_text("#outil-mp"))
         page.click("[data-set-lang=fr]")
         self.assertEqual(page.eval_on_selector("html", "e => e.lang"), "fr")
-        self.assertIn("10 déc.", page.inner_text("#outil-mp"))
+        self.assertIn("%d %s" % (jour.day, MOIS_FR[jour.month - 1]), page.inner_text("#outil-mp"))
         # le choix est gardé
         page.goto(self.base + "/index.html")
         self.assertEqual(page.eval_on_selector("html", "e => e.lang"), "fr")
