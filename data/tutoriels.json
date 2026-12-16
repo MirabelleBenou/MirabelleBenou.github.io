@@ -48,6 +48,18 @@
       "titre": {"fr": "Composer son vol et le paquet de vol", "en": "Building your flight and the flight package"},
       "outil": {"fr": "Mission Plan · Flight Configurator", "en": "Mission Plan · Flight Configurator"},
       "youtube": {"fr": "f9otEsOrQg0", "en": "qW0t3BZJj7w"}
+    },
+    {
+      "id": "tuto-8-1-route-planner",
+      "titre": {"fr": "Tracer la route — partie 1", "en": "Drawing the route — part 1"},
+      "outil": {"fr": "Mission Plan · Route Planner", "en": "Mission Plan · Route Planner"},
+      "youtube": {"fr": "2oX6_rBueS4", "en": "FPWGSxfkx70"}
+    },
+    {
+      "id": "tuto-8-2-carte-tactique",
+      "titre": {"fr": "La carte tactique — partie 2", "en": "The tactical map — part 2"},
+      "outil": {"fr": "Mission Plan · Route Planner", "en": "Mission Plan · Route Planner"},
+      "youtube": {"fr": "trUJB0k06bQ", "en": "ypvLA-Zs9RM"}
     }
   ]
 }
