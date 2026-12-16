@@ -97,6 +97,19 @@ html[lang="fr"] [data-l="en"],html[lang="en"] [data-l="fr"]{display:none!importa
 .video h3{font-size:18px;color:var(--navy)}
 .video .tool{font-size:14px;color:var(--ink3)}
 .video a{font-weight:600;font-size:15px}
+.videos[hidden],.tutotabs[hidden],.tabpanel[hidden]{display:none}
+/* numero du tutoriel : meme esprit que le tampon des theatres (petites capitales, cadre) */
+.vnum{align-self:flex-start;font-family:Oswald,sans-serif;font-weight:600;font-size:11px;line-height:1.25;letter-spacing:.1em;text-transform:uppercase;padding:1px 6px 0;border:1.5px solid currentColor;border-radius:3px;color:var(--navy)}
+
+/* onglets par role */
+.tutotabs{display:flex;flex-direction:column;gap:22px}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.tab{font:inherit;display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0;padding:12px 16px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--navy);cursor:pointer;text-align:left}
+.tab:hover{border-color:var(--edge)}
+.tab[aria-selected="true"]{background:var(--navy);border-color:var(--navy);color:var(--cream)}
+.tab-name{font-family:Oswald,sans-serif;font-weight:600;font-size:18px;line-height:1.2;overflow-wrap:anywhere}
+.tab-count{font-size:13px;color:var(--ink3)}
+.tab[aria-selected="true"] .tab-count{color:var(--mist)}
 
 /* table */
 .tablewrap{overflow-x:auto;background:#fff;border-radius:10px;max-width:100%}
@@ -168,5 +181,7 @@ html[lang="fr"] [data-l="en"],html[lang="en"] [data-l="fr"]{display:none!importa
   .hero{padding:36px var(--pad) 48px}
   .herogrid{gap:32px}
   .light,.white,.navy{padding:44px var(--pad)}
+  .tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tab{padding:10px 12px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}

@@ -3,60 +3,79 @@
   "videos": [
     {
       "id": "presentation",
+      "role": "presentation",
       "titre": {"fr": "Squadron Ready Room — présentation", "en": "Squadron Ready Room — overview"},
       "outil": {"fr": "Toute la suite", "en": "The whole suite"},
       "youtube": {"fr": "xGKI5UlwhC8", "en": "G3soteXtz64"}
     },
     {
       "id": "tuto-1-briefing-standard",
+      "role": "mission-commander",
+      "num": "1",
       "titre": {"fr": "Écrire le briefing — format standard", "en": "Writing the briefing — standard format"},
       "outil": {"fr": "Mission Plan · Briefing Generator", "en": "Mission Plan · Briefing Generator"},
       "youtube": {"fr": "BD60RlthvAA", "en": "y2V2v9Q4-4M"}
     },
     {
       "id": "tuto-2-briefing-avance",
+      "role": "mission-commander",
+      "num": "2",
       "titre": {"fr": "Écrire le briefing — format avancé", "en": "Writing the briefing — advanced format"},
       "outil": {"fr": "Mission Plan · Briefing Generator", "en": "Mission Plan · Briefing Generator"},
       "youtube": {"fr": "navTKywz9ZU", "en": "GPszkXiAcD8"}
     },
     {
       "id": "tuto-3-photo-reco",
+      "role": "mission-commander",
+      "num": "3",
       "titre": {"fr": "La photo de reconnaissance", "en": "The reconnaissance photo"},
       "outil": {"fr": "Mission Plan · Recon Station", "en": "Mission Plan · Recon Station"},
       "youtube": {"fr": "30_YC05h_VM", "en": "wFXUU9shUlM"}
     },
     {
       "id": "tuto-4-hq",
+      "role": "mission-commander",
+      "num": "4",
       "titre": {"fr": "L'escadre et les vols du .miz", "en": "The wing and the .miz flights"},
       "outil": {"fr": "Mission Plan · HQ", "en": "Mission Plan · HQ"},
       "youtube": {"fr": "AJeEiQTjTA8", "en": "xRXviRfcZXM"}
     },
     {
       "id": "tuto-5-mission-tools",
+      "role": "mission-commander",
+      "num": "5",
       "titre": {"fr": "Retoucher le .miz sans l'éditeur", "en": "Editing the .miz without the editor"},
       "outil": {"fr": "Mission Tools", "en": "Mission Tools"},
       "youtube": {"fr": "kti8qy6PymE", "en": "RYoj5bWoJug"}
     },
     {
       "id": "tuto-6-ready-room",
+      "role": "mission-commander",
+      "num": "6",
       "titre": {"fr": "Planifier la mission", "en": "Planning the mission"},
       "outil": {"fr": "Ready Room", "en": "Ready Room"},
       "youtube": {"fr": "b9Y_t775ApM", "en": "PDO5zaAQuh0"}
     },
     {
       "id": "tuto-7-flight-configurator",
+      "role": "flight-leader",
+      "num": "7",
       "titre": {"fr": "Composer son vol et le paquet de vol", "en": "Building your flight and the flight package"},
       "outil": {"fr": "Mission Plan · Flight Configurator", "en": "Mission Plan · Flight Configurator"},
       "youtube": {"fr": "f9otEsOrQg0", "en": "qW0t3BZJj7w"}
     },
     {
       "id": "tuto-8-1-route-planner",
+      "role": "flight-leader",
+      "num": "8 · 1",
       "titre": {"fr": "Tracer la route — partie 1", "en": "Drawing the route — part 1"},
       "outil": {"fr": "Mission Plan · Route Planner", "en": "Mission Plan · Route Planner"},
       "youtube": {"fr": "2oX6_rBueS4", "en": "FPWGSxfkx70"}
     },
     {
       "id": "tuto-8-2-carte-tactique",
+      "role": "flight-leader",
+      "num": "8 · 2",
       "titre": {"fr": "La carte tactique — partie 2", "en": "The tactical map — part 2"},
       "outil": {"fr": "Mission Plan · Route Planner", "en": "Mission Plan · Route Planner"},
       "youtube": {"fr": "trUJB0k06bQ", "en": "ypvLA-Zs9RM"}

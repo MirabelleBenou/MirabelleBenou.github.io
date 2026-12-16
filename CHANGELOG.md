@@ -13,6 +13,15 @@ The tools' versions and the latest releases shown on the site are updated every 
 
 ## Unreleased
 
+## HUB-V1.6.0 — 2026-12-16
+
+**Tutorials: four tabs by role, the number on each card**
+- The Tutorials section shows the overview video on its own, above four tabs: Mission Commander, Flight Leader, Pilot, Squadron. One role is shown at a time; each tab says how many videos it holds in the language shown ("coming" when none), and an empty tab stays clickable. The tab you chose is kept when you switch language.
+- Each card carries its tutorial number in a small framed stamp ("Tutorial 8 · 1"), like the theatre stamps.
+- Keyboard: left and right arrows, Home and End move between the tabs. A single playlist link stays below the tabs.
+- `data/tutoriels.json`: two new fields per video, `role` (`presentation`, `mission-commander`, `flight-leader`, `pilote` or `escadrille`; a video without a known role is shown in no tab) and `num` (the number shown on the card, a string).
+- Tests: the three existing tutorial tests give their sample videos a role; 18 new tests cover the tabs.
+
 ## HUB-V1.5.2 — 2026-12-14
 
 **Tutorial 7 in the Tutorials section**

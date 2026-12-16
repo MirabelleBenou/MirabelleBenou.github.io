@@ -18,8 +18,10 @@
     en: "Six free, open-source tools for DCS World: plan the mission, fly it, debrief it."
   };
   var LABELS = {
-    fr: { notes: "Notes de version", watch: "Regarder sur YouTube", th: "Théâtre", see: "Voir" },
-    en: { notes: "Release notes", watch: "Watch on YouTube", th: "Theatre", see: "See" }
+    fr: { notes: "Notes de version", watch: "Regarder sur YouTube", th: "Théâtre", see: "Voir",
+          tuto: "Tutoriel", soon: "à venir", none: "Les tutoriels de ce rôle arrivent." },
+    en: { notes: "Release notes", watch: "Watch on YouTube", th: "Theatre", see: "See",
+          tuto: "Tutorial", soon: "coming", none: "Tutorials for this role are on their way." }
   };
   // tampon d'etat global d'un theatre (champ "global" de data/theatres.json)
   var STAMPS = {
@@ -31,10 +33,17 @@
   };
   var LEGEND_STAMPS = ["complet", "en-cours", "a-venir"];
   // liens permis dans une annonce : ancre de la page, site du hub, GitHub
+  // onglets des tutoriels, par role (champ "role" de data/tutoriels.json) ; "presentation" reste au-dessus des onglets
+  var ROLES = [
+    ["mission-commander", { fr: "Mission Commander", en: "Mission Commander" }],
+    ["flight-leader", { fr: "Flight Leader", en: "Flight Leader" }],
+    ["pilote", { fr: "Pilote", en: "Pilot" }],
+    ["escadrille", { fr: "Escadrille", en: "Squadron" }]
+  ];
   var NEWS_HOSTS = ["mirabellebenou.github.io", "github.com"];
   var STORE_KEY = "hub-lang";
   var root = document.documentElement;
-  var state = { lang: "fr", versions: null, annonces: null, theatres: null, tutos: null };
+  var state = { lang: "fr", versions: null, annonces: null, theatres: null, tutos: null, tab: null };
 
   root.className += " js";
 
@@ -276,36 +285,120 @@
     });
   }
 
+  function countText(n) {
+    if (!n) return LABELS[state.lang].soon;
+    if (state.lang === "fr") return n + (n === 1 ? " vidéo" : " vidéos");
+    return n + (n === 1 ? " video" : " videos");
+  }
+
+  function tutoCard(v, id) {
+    var href = "https://www.youtube.com/watch?v=" + id;
+    var card = el("div", "video");
+    var th = el("a", "thumb");
+    th.href = href; th.target = "_blank"; th.rel = "noopener"; th.tabIndex = -1;
+    th.setAttribute("aria-hidden", "true");
+    var img = document.createElement("img");
+    img.src = "https://i.ytimg.com/vi/" + id + "/hqdefault.jpg";
+    img.width = 480; img.height = 360; img.alt = ""; img.loading = "lazy";
+    th.appendChild(img);
+    card.appendChild(th);
+    var num = typeof v.num === "string" ? v.num.trim() : "";
+    if (num && num.length <= 16) card.appendChild(el("p", "vnum", LABELS[state.lang].tuto + " " + num));
+    card.appendChild(el("h3", null, pick(v.titre, state.lang)));
+    card.appendChild(el("p", "tool", pick(v.outil, state.lang)));
+    var a = el("a", null, LABELS[state.lang].watch);
+    a.href = href; a.target = "_blank"; a.rel = "noopener";
+    card.appendChild(a);
+    return card;
+  }
+
+  // un seul role affiche a la fois : l'onglet choisi reste choisi quand la langue change
+  function selectTab(key, focus) {
+    var tabs = document.querySelectorAll("#tabs [role=tab]");
+    for (var i = 0; i < tabs.length; i++) {
+      var on = tabs[i].getAttribute("data-role") === key;
+      tabs[i].setAttribute("aria-selected", on ? "true" : "false");
+      tabs[i].tabIndex = on ? 0 : -1;
+      document.getElementById(tabs[i].getAttribute("aria-controls")).hidden = !on;
+      if (on && focus) tabs[i].focus();
+    }
+    state.tab = key;
+  }
+
+  function tabKeys(e) {
+    var keys = ROLES.map(function (r) { return r[0]; });
+    var i = keys.indexOf(state.tab);
+    if (i < 0) i = 0;
+    var j;
+    if (e.key === "ArrowRight") j = (i + 1) % keys.length;
+    else if (e.key === "ArrowLeft") j = (i + keys.length - 1) % keys.length;
+    else if (e.key === "Home") j = 0;
+    else if (e.key === "End") j = keys.length - 1;
+    else return;
+    e.preventDefault();
+    selectTab(keys[j], true);
+  }
+
   function renderTutos() {
-    var box = document.getElementById("videos");
+    var intro = document.getElementById("video-intro");
+    var wrap = document.getElementById("tutotabs");
+    var tabs = document.getElementById("tabs");
+    var panels = document.getElementById("videos");
     var empty = document.getElementById("videos-empty");
     var pl = document.getElementById("playlist");
-    box.textContent = "";
+    intro.textContent = ""; tabs.textContent = ""; panels.textContent = "";
     var vids = state.tutos && Array.isArray(state.tutos.videos) ? state.tutos.videos : [];
-    var shown = 0;
+    var keys = ROLES.map(function (r) { return r[0]; });
+    var groups = keys.map(function () { return []; });
+    var introCards = 0;
     vids.forEach(function (v) {
-      var yt = v && v.youtube ? v.youtube : {};
-      var id = pick(yt, state.lang);
+      if (!v || typeof v !== "object") return;
+      var id = pick(v.youtube || {}, state.lang);
       if (!/^[A-Za-z0-9_-]{3,32}$/.test(id)) return;
-      shown++;
-      var href = "https://www.youtube.com/watch?v=" + id;
-      var card = el("div", "video");
-      var th = el("a", "thumb");
-      th.href = href; th.target = "_blank"; th.rel = "noopener"; th.tabIndex = -1;
-      th.setAttribute("aria-hidden", "true");
-      var img = document.createElement("img");
-      img.src = "https://i.ytimg.com/vi/" + id + "/hqdefault.jpg";
-      img.width = 480; img.height = 360; img.alt = ""; img.loading = "lazy";
-      th.appendChild(img);
-      card.appendChild(th);
-      card.appendChild(el("h3", null, pick(v.titre, state.lang)));
-      card.appendChild(el("p", "tool", pick(v.outil, state.lang)));
-      var a = el("a", null, LABELS[state.lang].watch);
-      a.href = href; a.target = "_blank"; a.rel = "noopener";
-      card.appendChild(a);
-      box.appendChild(card);
+      if (v.role === "presentation") {
+        intro.appendChild(tutoCard(v, id));
+        introCards++;
+        return;
+      }
+      // role absent ou inconnu : la video ne s'affiche dans aucun onglet
+      var k = typeof v.role === "string" ? keys.indexOf(v.role) : -1;
+      if (k >= 0) groups[k].push(tutoCard(v, id));
     });
-    empty.hidden = shown > 0;
+    var total = introCards + groups.reduce(function (n, g) { return n + g.length; }, 0);
+    intro.hidden = introCards === 0;
+    wrap.hidden = total === 0;
+    empty.hidden = total > 0;
+    if (total > 0) {
+      if (keys.indexOf(state.tab) < 0) {
+        state.tab = keys[0];
+        for (var f = 0; f < groups.length; f++) if (groups[f].length) { state.tab = keys[f]; break; }
+      }
+      ROLES.forEach(function (r, i) {
+        var tab = el("button", "tab");
+        tab.type = "button"; tab.id = "tab-" + r[0];
+        tab.setAttribute("role", "tab");
+        tab.setAttribute("aria-controls", "panel-" + r[0]);
+        tab.setAttribute("data-role", r[0]);
+        tab.appendChild(el("span", "tab-name", r[1][state.lang]));
+        tab.appendChild(el("span", "tab-count", countText(groups[i].length)));
+        tab.addEventListener("click", function () { selectTab(r[0], false); });
+        tabs.appendChild(tab);
+        var panel = el("div", "tabpanel");
+        panel.id = "panel-" + r[0];
+        panel.setAttribute("role", "tabpanel");
+        panel.setAttribute("aria-labelledby", "tab-" + r[0]);
+        if (groups[i].length) {
+          var grid = el("div", "videos");
+          groups[i].forEach(function (c) { grid.appendChild(c); });
+          panel.appendChild(grid);
+        } else {
+          panel.tabIndex = 0;
+          panel.appendChild(el("p", "intro", LABELS[state.lang].none));
+        }
+        panels.appendChild(panel);
+      });
+      selectTab(state.tab, false);
+    }
     var pu = state.tutos && typeof state.tutos.playlist === "string" ? state.tutos.playlist.trim() : "";
     pu = safeUrl(pu, "https://");
     pl.hidden = !pu;
@@ -355,6 +448,8 @@
         applyLang(l);
       });
     });
+
+    document.getElementById("tabs").addEventListener("keydown", tabKeys);
 
     var toggle = document.querySelector(".navtoggle");
     var nav = document.getElementById("nav");

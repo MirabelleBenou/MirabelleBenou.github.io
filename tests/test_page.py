@@ -290,8 +290,8 @@ class TutorialsTest(PageBase):
         return {"**/data/tutoriels.json": lambda r: r.fulfill(status=200, content_type="application/json", body=json.dumps(body))}
 
     def test_empty_ids_waiting_sentence(self):
-        data = {"playlist": "", "videos": [{"id": "x", "titre": {"fr": "T", "en": "T"}, "outil": {"fr": "a", "en": "a"},
-                                            "youtube": {"fr": "", "en": ""}}]}
+        data = {"playlist": "", "videos": [{"id": "x", "role": "pilote", "titre": {"fr": "T", "en": "T"},
+                                            "outil": {"fr": "a", "en": "a"}, "youtube": {"fr": "", "en": ""}}]}
         page = self.open("fr", routes=self.tutos(data))
         self.assertEqual(page.locator("#videos .video").count(), 0)
         self.assertTrue(page.locator("#videos-empty").is_visible())
@@ -302,9 +302,9 @@ class TutorialsTest(PageBase):
 
     def test_fake_id_gives_card_by_language(self):
         data = {"playlist": "https://www.youtube.com/playlist?list=PLfake", "videos": [
-            {"id": "x", "titre": {"fr": "Titre FR", "en": "Title EN"}, "outil": {"fr": "Toute la suite", "en": "The whole suite"},
+            {"id": "x", "role": "pilote", "titre": {"fr": "Titre FR", "en": "Title EN"}, "outil": {"fr": "Toute la suite", "en": "The whole suite"},
              "youtube": {"fr": "idFR12345a", "en": "idEN12345b"}},
-            {"id": "y", "titre": {"fr": "Vide", "en": "Empty"}, "outil": {"fr": "a", "en": "a"}, "youtube": {"fr": "", "en": ""}}]}
+            {"id": "y", "role": "pilote", "titre": {"fr": "Vide", "en": "Empty"}, "outil": {"fr": "a", "en": "a"}, "youtube": {"fr": "", "en": ""}}]}
         page = self.open("fr", routes=self.tutos(data))
         self.assertEqual(page.locator("#videos .video").count(), 1)
         self.assertFalse(page.locator("#videos-empty").is_visible())
@@ -320,7 +320,7 @@ class TutorialsTest(PageBase):
         self.assertIn("ytimg.com", "".join(self.hosts))
 
     def test_only_one_language_id_falls_back(self):
-        data = {"playlist": "", "videos": [{"id": "x", "titre": {"fr": "T", "en": "T"}, "outil": {"fr": "o", "en": "o"},
+        data = {"playlist": "", "videos": [{"id": "x", "role": "pilote", "titre": {"fr": "T", "en": "T"}, "outil": {"fr": "o", "en": "o"},
                                              "youtube": {"fr": "", "en": "idEN12345b"}}]}
         page = self.open("fr", routes=self.tutos(data))
         self.assertEqual(page.locator("#videos .video").count(), 1)
