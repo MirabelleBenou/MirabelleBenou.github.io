@@ -66,7 +66,8 @@ def rows(page):
 
 class NewsTest(PageBase):
     def test_shipped_mp_mm_announcement_groups_its_releases(self):
-        data = load_json("data", "annonces.json")["annonces"]
+        # les annonces jusqu'au 13 decembre, telles qu'elles etaient (une annonce plus recente passe au-dessus)
+        data = [a for a in load_json("data", "annonces.json")["annonces"] if a["date"] <= "2026-12-13"]
         mm = data[0]
         self.assertEqual(mm["date"], "2026-12-13")
         self.assertEqual(mm["remplace"], ["MP-V2.4.0", "MM-V1.2.0"])
@@ -77,7 +78,7 @@ class NewsTest(PageBase):
             "dcs-mission-plan": release("MP-V2.4.0", "2026-12-13T16:00:00Z"),
             "dcs-mission-map": release("MM-V1.2.0", "2026-12-13T16:30:00Z")})
         for lang in ("fr", "en"):
-            page = self.open(lang, routes=routes(vers))
+            page = self.open(lang, routes=routes(vers, {"annonces": data}))
             r = rows(page)
             self.assertIn(mm["nom"][lang], r[0])
             self.assertIn(mm["texte"][lang], r[0])
@@ -111,8 +112,24 @@ class NewsTest(PageBase):
         self.assertTrue(any("MP-V9.0.0" in x for x in rows(page)))
         self.assertEqual(self.errors, [])
 
+    def test_shipped_rr_v2_announcement_groups_its_releases(self):
+        data = load_json("data", "annonces.json")["annonces"]
+        rr = data[0]
+        self.assertEqual(rr["date"], "2026-12-20")
+        self.assertEqual(rr["remplace"], ["RR-V2.0.0", "RR-V2.0.1"])
+        self.assertEqual(rr["lien"], "https://github.com/MirabelleBenou/dcs-squadron-ready-room/releases/tag/RR-V2.0.0")
+        vers = versions(**{
+            "dcs-squadron-ready-room": release("RR-V2.0.1", "2026-12-20T18:06:03Z")})
+        for lang in ("fr", "en"):
+            page = self.open(lang, routes=routes(vers))
+            r = rows(page)
+            self.assertIn(rr["nom"][lang], r[0])
+            self.assertIn(rr["texte"][lang], r[0])
+            self.assertFalse(any("RR-V2.0" in x for x in r))
+
     def test_shipped_announcements_charts_then_syria(self):
-        data = load_json("data", "annonces.json")["annonces"][1:]
+        jusqu_au_13 = [a for a in load_json("data", "annonces.json")["annonces"] if a["date"] <= "2026-12-13"]
+        data = jusqu_au_13[1:]
         self.assertEqual(len(data), 2)
         self.assertEqual(data[1], {
             "date": "2026-12-12",
@@ -123,7 +140,7 @@ class NewsTest(PageBase):
         self.assertEqual(ch["date"], "2026-12-12")
         self.assertEqual(ch["nom"], {"fr": "Airfield Charts", "en": "Airfield Charts"})
         self.assertEqual(ch["lien"], "https://mirabellebenou.github.io/dcs-airfield-charts/")
-        page = self.open("fr", routes=routes(versions()))
+        page = self.open("fr", routes=routes(versions(), {"annonces": jusqu_au_13}))
         first = page.locator("#news .row").nth(1)
         self.assertEqual(first.locator(".d").inner_text(), "12 déc. 2026")
         self.assertEqual(first.locator("strong").inner_text(), "Airfield Charts")

@@ -1,6 +1,26 @@
 {
  "annonces": [
   {
+   "date": "2026-12-20",
+   "nom": {
+    "fr": "Squadron Ready Room",
+    "en": "Squadron Ready Room"
+   },
+   "texte": {
+    "fr": "V2 : carte des opérations plein écran, rejeu et altitude",
+    "en": "V2: full-screen operations map, playback and altitude"
+   },
+   "suite": {
+    "fr": "Ordres à l'agent depuis Discord et onglet Serveur DCS au Centre de commandement, « Mon calendrier », téléphone et tablette, style dossier d'escadrille.",
+    "en": "Agent orders from Discord and a DCS server tab in the Command Center, \"My calendar\", phone and tablet, squadron-file style."
+   },
+   "lien": "https://github.com/MirabelleBenou/dcs-squadron-ready-room/releases/tag/RR-V2.0.0",
+   "remplace": [
+    "RR-V2.0.0",
+    "RR-V2.0.1"
+   ]
+  },
+  {
    "date": "2026-12-13",
    "nom": {
     "fr": "Mission Plan et Mission Map",
