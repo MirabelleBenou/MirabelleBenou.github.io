@@ -45,8 +45,8 @@
    },
    "tuiles": {
     "etat": "partiel",
-    "fr": "Olympus · les nôtres (DCS 2.9.32) à venir",
-    "en": "Olympus · ours (DCS 2.9.32) to come"
+    "fr": "Alt : les nôtres (DCS 2.9.32) · Sat : Olympus, les nôtres à venir",
+    "en": "Alt: ours (DCS 2.9.32) · Sat: Olympus, ours to come"
    },
    "balises": {
     "etat": "complet",
@@ -204,9 +204,9 @@
     "en": "Airfields and parking"
    },
    "tuiles": {
-    "etat": "en-cours",
-    "fr": "Olympus, en panne : correction en cours",
-    "en": "Olympus, down: fix in progress"
+    "etat": "a-venir",
+    "fr": "Aucune (Olympus absente) · les nôtres à venir",
+    "en": "None (no Olympus layer) · ours to come"
    },
    "balises": {
     "etat": "a-venir",
@@ -342,9 +342,9 @@
     "en": "To come"
    },
    "fond": {
-    "etat": "a-venir",
-    "fr": "À venir",
-    "en": "To come"
+    "etat": "complet",
+    "fr": "Complet",
+    "en": "Complete"
    },
    "ac": {
     "etat": "a-venir",
@@ -374,9 +374,9 @@
     "en": "Map not owned"
    },
    "fond": {
-    "etat": "a-venir",
-    "fr": "À venir",
-    "en": "To come"
+    "etat": "complet",
+    "fr": "Complet",
+    "en": "Complete"
    },
    "ac": {
     "etat": "bloque",
