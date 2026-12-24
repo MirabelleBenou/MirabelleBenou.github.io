@@ -13,6 +13,8 @@ The tools' versions and the latest releases shown on the site are updated every 
 
 ## Unreleased
 
+**Theatres section: a new note links to the download page of our F10 map tiles (.tar archives, non-commercial use)**
+
 **Squadron Ready Room V2 announced**
 - New announcement, on one line: Squadron Ready Room RR-V2.0.0 and RR-V2.0.1: the full-screen operations map with playback and altitude; second line: agent orders from Discord, a DCS server tab, "My calendar", phone and tablet, the squadron-file style.
 - Tests: the shipped announcements are picked by date, so a newer one can go on top; one new test covers the RR V2 line.

@@ -197,6 +197,14 @@ class PageTest(PageBase):
         page = self.open("fr")
         self.assertEqual(page.locator('#contact a[href^="https://forum.dcs.world/topic/394848-"]').count(), 1)
 
+    def test_tiles_download_link(self):
+        page = self.open("fr")
+        link = page.locator("#tuiles a")
+        self.assertEqual(link.get_attribute("href"), "https://dcs-tools-4thveaw.tail777510.ts.net/tuiles/archives/index.html")
+        self.assertEqual(link.inner_text(), "Télécharger nos tuiles F10")
+        page.click("[data-set-lang=en]")
+        self.assertEqual(link.inner_text(), "Download our F10 tiles")
+
     def test_demo_link(self):
         page = self.open("fr")
         self.assertEqual(page.locator('#outil-rr a').first.get_attribute("href"), DEMO)
