@@ -45,8 +45,8 @@
    },
    "tuiles": {
     "etat": "partiel",
-    "fr": "Alt : les nôtres (DCS 2.9.32) · Sat : Olympus, les nôtres à venir",
-    "en": "Alt: ours (DCS 2.9.32) · Sat: Olympus, ours to come"
+    "fr": "Alt : les nôtres (DCS 2.9.32) · Sat : les nôtres à venir",
+    "en": "Alt: ours (DCS 2.9.32) · Sat: ours to come"
    },
    "balises": {
     "etat": "complet",
@@ -77,8 +77,8 @@
    },
    "tuiles": {
     "etat": "partiel",
-    "fr": "Olympus · les nôtres à venir",
-    "en": "Olympus · ours to come"
+    "fr": "Alt : Olympus · Sat : les nôtres à venir",
+    "en": "Alt: Olympus · Sat: ours to come"
    },
    "balises": {
     "etat": "complet",
@@ -204,9 +204,9 @@
     "en": "Airfields and parking"
    },
    "tuiles": {
-    "etat": "a-venir",
-    "fr": "Aucune (Olympus absente) · les nôtres à venir",
-    "en": "None (no Olympus layer) · ours to come"
+    "etat": "partiel",
+    "fr": "Alt : Olympus, à refaire · Sat : les nôtres à venir",
+    "en": "Alt: Olympus, to be redone · Sat: ours to come"
    },
    "balises": {
     "etat": "a-venir",
@@ -269,8 +269,8 @@
    },
    "tuiles": {
     "etat": "partiel",
-    "fr": "Olympus · les nôtres à venir",
-    "en": "Olympus · ours to come"
+    "fr": "Alt : Olympus · Sat : les nôtres à venir",
+    "en": "Alt: Olympus · Sat: ours to come"
    },
    "balises": {
     "etat": "a-venir",
@@ -301,8 +301,8 @@
    },
    "tuiles": {
     "etat": "partiel",
-    "fr": "Olympus · les nôtres à venir",
-    "en": "Olympus · ours to come"
+    "fr": "Alt : Olympus · Sat : les nôtres à venir",
+    "en": "Alt: Olympus · Sat: ours to come"
    },
    "balises": {
     "etat": "a-venir",
@@ -333,8 +333,8 @@
    },
    "tuiles": {
     "etat": "partiel",
-    "fr": "Olympus · les nôtres à venir",
-    "en": "Olympus · ours to come"
+    "fr": "Alt : Olympus, à refaire · Sat : les nôtres à venir",
+    "en": "Alt: Olympus, to be redone · Sat: ours to come"
    },
    "balises": {
     "etat": "a-venir",

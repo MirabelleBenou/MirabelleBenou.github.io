@@ -13,6 +13,9 @@ The tools' versions and the latest releases shown on the site are updated every 
 
 ## Unreleased
 
+**Theatres table: F10 map tiles brought up to date**
+- Alt and Sat now shown separately for six theatres: Olympus Alt tiles are kept for Caucasus, Nevada and Persian Gulf, and will be redone for Normandy and Mariana Islands (now available there); our Sat tiles are to come.
+
 **Mission Plan 2.5 and Mission Tools 3 announced**
 - New announcement, on one line: MP-V2.5.0, MT-V3.0.0 and MT-V3.1.0, linked to the tools section.
 
