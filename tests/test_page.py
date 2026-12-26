@@ -14,7 +14,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MOIS_EN = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sept", "Oct", "Nov", "Dec"]
 MOIS_FR = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."]
 DEMO = "https://readyroom-demo.tail777510.ts.net/"
-SECTIONS = ["accueil", "cycle", "outils", "commencer", "tutoriels", "theatres", "nouveautes", "contact", "merci"]
+SECTIONS = ["accueil", "cycle", "outils", "images", "commencer", "tutoriels", "theatres", "nouveautes", "contact", "merci"]
 # mots temoins : propres a l'autre langue
 FR_WORDS = ["Les outils", "Merci", "Théâtres", "Dernières nouveautés", "Nous écrire", "Tutoriels", "Par où commencer",
             "Préparer", "Voler", "Débriefer", "Ouvrir", "Hors ligne", "À venir", "Complet", "terrains"]
@@ -243,7 +243,7 @@ class PageTest(PageBase):
         self.assertTrue(page.locator("#nav").is_visible())
         page.click("#nav a >> nth=1")
         self.assertFalse(page.locator("#nav").is_visible())
-        page = self.open("fr", width=1280)
+        page = self.open("fr", width=1366)
         self.assertTrue(page.locator("#nav").is_visible())
         self.assertFalse(page.locator(".navtoggle").is_visible())
 
@@ -325,6 +325,9 @@ class TutorialsTest(PageBase):
         page.click("[data-set-lang=en]")
         self.assertEqual(page.locator("#videos .video a").last.get_attribute("href"), "https://www.youtube.com/watch?v=idEN12345b")
         self.assertIn("Title EN", page.inner_text("#videos"))
+        # la vignette est en chargement différé : on l'amène à l'écran, loin sous la section « En images »
+        page.locator("#videos .video img").scroll_into_view_if_needed()
+        page.wait_for_function("document.querySelector('#videos .video img').complete")
         self.assertIn("ytimg.com", "".join(self.hosts))
 
     def test_only_one_language_id_falls_back(self):
