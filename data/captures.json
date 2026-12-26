@@ -16,8 +16,8 @@
     {"src": {"fr": "assets/captures/mp/recon-station-fr.webp", "en": "assets/captures/mp/recon-station-en.webp"}, "w": 1600, "h": 1000, "titre": {"fr": "Recon Station", "en": "Recon Station"}, "texte": {"fr": "Une capture devient une photo de reconnaissance annotée.", "en": "Turn a screenshot into an annotated recon photo."}}
   ]},
   {"id": "mm", "nom": "Mission Map", "images": [
-    {"src": {"fr": "assets/captures/mm/flight-day-fr.webp", "en": "assets/captures/mm/flight-day-en.webp"}, "w": 1600, "h": 1000, "titre": {"fr": "En vol, de jour", "en": "In flight, by day"}, "texte": {"fr": "La route, le point en cours et le suivant.", "en": "The route, the current point and the next one."}},
-    {"src": {"fr": "assets/captures/mm/flight-night-fr.webp", "en": "assets/captures/mm/flight-night-en.webp"}, "w": 1600, "h": 1000, "titre": {"fr": "En vol, de nuit", "en": "In flight, at night"}, "texte": {"fr": "Le même écran en rouge, pour garder la vision nocturne.", "en": "The same screen in red, to keep your night vision."}},
+    {"src": {"fr": "assets/captures/mm/flight-day-fr.webp", "en": "assets/captures/mm/flight-day-en.webp"}, "w": 1600, "h": 1000, "titre": {"fr": "En vol, de jour", "en": "In flight, by day"}, "texte": {"fr": "La route, le point en cours et le suivant.", "en": "The route, the current point and the next one."}, "droite": true},
+    {"src": {"fr": "assets/captures/mm/flight-night-fr.webp", "en": "assets/captures/mm/flight-night-en.webp"}, "w": 1600, "h": 1000, "titre": {"fr": "En vol, de nuit", "en": "In flight, at night"}, "texte": {"fr": "Le même écran en rouge, pour garder la vision nocturne.", "en": "The same screen in red, to keep your night vision."}, "droite": true},
     {"src": {"fr": "assets/captures/mm/opening-fr.webp", "en": "assets/captures/mm/opening-en.webp"}, "w": 1600, "h": 1000, "titre": {"fr": "À l'ouverture", "en": "On opening"}, "texte": {"fr": "Le paquet de vol ouvert sur la carte.", "en": "The flight package open on the map."}}
   ]},
   {"id": "mt", "nom": "Mission Tools", "images": [

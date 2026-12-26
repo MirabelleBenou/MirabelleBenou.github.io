@@ -473,7 +473,7 @@
   function pictureGrid(tool) {
     var grid = el("div", "ggrid " + (tool.tall ? "tall" : "avant")), waiting = [];
     tool.images.forEach(function (s, k) {
-      var fig = el("figure", "shotfig"), btn = el("button"), img = el("img", s.fit ? "fit" : ""), cap = el("figcaption");
+      var fig = el("figure", "shotfig"), btn = el("button"), img = el("img", [s.fit ? "fit" : "", s.droite ? "right" : ""].join(" ").trim()), cap = el("figcaption");
       btn.type = "button";
       btn.setAttribute("aria-label", LABELS[state.lang].enlarge + tool.name + ", " + pick(s.titre, state.lang));
       // lazy before src, or the request leaves at once
