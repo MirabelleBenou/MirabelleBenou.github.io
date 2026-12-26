@@ -70,7 +70,7 @@ class TutorialTabsTest(PageBase):
 
     def test_presentation_above_tabs_not_in_a_tab(self):
         page = self.open("fr")
-        self.assertEqual(page.locator("#video-intro .video").count(), 1)
+        self.assertEqual(page.locator("#video-intro .video").count(), 2)      # le film, puis la presentation
         self.assertEqual(page.locator("#video-intro .vnum").count(), 0)
         self.assertEqual(page.locator("#tutotabs #video-intro").count(), 0)
         self.assertIn("présentation", page.inner_text("#video-intro"))

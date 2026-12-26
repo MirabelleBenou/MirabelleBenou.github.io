@@ -13,6 +13,9 @@ The tools' versions and the latest releases shown on the site are updated every 
 
 ## Unreleased
 
+**The film: "Prepare, fly, debrief"**
+- The Tutorials section opens on the 100-second film of Mission Plan and the Ready Room, before the overview video; each language shows its own version.
+
 **Theatres section: a new note links to the download page of our F10 map tiles (.tar archives, non-commercial use)**
 
 **Squadron Ready Room V2 announced**
