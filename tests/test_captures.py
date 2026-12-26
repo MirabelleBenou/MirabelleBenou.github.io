@@ -228,6 +228,20 @@ class CapturesTest(PageBase):
                     self.assertTrue(page.locator("#nav-images").is_visible(), what)
                     tops = page.eval_on_selector_all("#nav a", "els => els.map(e => Math.round(e.getBoundingClientRect().top))")
                     self.assertEqual(len(set(tops)), 1, what)
+                    # fonts differ by a few pixels from one machine to another: keep some room
+                    spare = page.evaluate("""async () => {
+                        await document.fonts.ready;
+                        const px = v => parseFloat(v) || 0, wide = e => e.getBoundingClientRect().width;
+                        const bar = document.querySelector('.bar'), nav = document.querySelector('#nav');
+                        const items = [...bar.children].filter(wide), links = [...nav.children].filter(wide);
+                        const need = items.reduce((sum, e) => sum + (e === nav ? 0 : wide(e)), 0)
+                            + links.reduce((sum, e) => sum + wide(e), 0)
+                            + (links.length - 1) * px(getComputedStyle(nav).columnGap)
+                            + (items.length - 1) * px(getComputedStyle(bar).columnGap);
+                        const style = getComputedStyle(bar);
+                        return wide(bar) - px(style.paddingLeft) - px(style.paddingRight) - need;
+                    }""")
+                    self.assertGreaterEqual(spare, 20, what)
                 else:
                     self.assertFalse(page.locator("#nav").is_visible(), what)
                     page.click(".navtoggle")

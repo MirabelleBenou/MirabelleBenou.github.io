@@ -29,7 +29,7 @@ html[lang="fr"] [data-l="en"],html[lang="en"] [data-l="fr"]{display:none!importa
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;margin-right:auto;min-width:0}
 .brand span{font-family:Oswald,sans-serif;font-weight:600;font-size:20px;letter-spacing:.04em;color:var(--cream);white-space:nowrap}
 .brand img{flex:none}
-#nav{display:flex;flex-wrap:wrap;gap:8px 17px;font-size:14.5px}
+#nav{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:14px}
 #nav a{color:var(--mist);text-decoration:none;padding:6px 0}
 #nav a:hover{color:var(--cream);text-decoration:underline}
 .lang{display:flex;border:1px solid var(--edge);border-radius:6px;overflow:hidden}
