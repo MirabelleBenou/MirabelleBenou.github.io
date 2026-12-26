@@ -19,9 +19,13 @@
   };
   var LABELS = {
     fr: { notes: "Notes de version", watch: "Regarder sur YouTube", th: "Théâtre", see: "Voir",
-          tuto: "Tutoriel", soon: "à venir", none: "Les tutoriels de ce rôle arrivent." },
+          tuto: "Tutoriel", soon: "à venir", none: "Les tutoriels de ce rôle arrivent.",
+          pics: "Voir les images", pic: "image", picsMany: "images", enlarge: "Agrandir : ", close: "Fermer",
+          prev: "Image précédente", next: "Image suivante" },
     en: { notes: "Release notes", watch: "Watch on YouTube", th: "Theatre", see: "See",
-          tuto: "Tutorial", soon: "coming", none: "Tutorials for this role are on their way." }
+          tuto: "Tutorial", soon: "coming", none: "Tutorials for this role are on their way.",
+          pics: "See the pictures", pic: "picture", picsMany: "pictures", enlarge: "Enlarge: ", close: "Close",
+          prev: "Previous picture", next: "Next picture" }
   };
   // tampon d'etat global d'un theatre (champ "global" de data/theatres.json)
   var STAMPS = {
@@ -42,8 +46,13 @@
   ];
   var NEWS_HOSTS = ["mirabellebenou.github.io", "github.com"];
   var STORE_KEY = "hub-lang";
+  // the only folder a picture of data/captures.json may come from
+  var PICTURES = "assets/captures/";
   var root = document.documentElement;
-  var state = { lang: "fr", versions: null, annonces: null, theatres: null, tutos: null, tab: null };
+  var state = { lang: "fr", versions: null, annonces: null, theatres: null, tutos: null, tab: null,
+                captures: null, tools: [], gtab: null };
+  // the full-screen view: the tool being browsed, the picture shown, the thumbnail to give the focus back to
+  var viewer = { tool: null, pos: 0, from: null };
 
   root.className += " js";
 
@@ -73,6 +82,10 @@
     if (s) return s;
     var nav = (navigator.language || "").toLowerCase();
     return nav.indexOf("fr") === 0 ? "fr" : "en";
+  }
+
+  function byId(id) {
+    return document.getElementById(id);
   }
 
   function el(tag, cls, text) {
@@ -312,31 +325,55 @@
     return card;
   }
 
-  // un seul role affiche a la fois : l'onglet choisi reste choisi quand la langue change
-  function selectTab(key, focus) {
-    var tabs = document.querySelectorAll("#tabs [role=tab]");
-    for (var i = 0; i < tabs.length; i++) {
-      var on = tabs[i].getAttribute("data-role") === key;
-      tabs[i].setAttribute("aria-selected", on ? "true" : "false");
-      tabs[i].tabIndex = on ? 0 : -1;
-      document.getElementById(tabs[i].getAttribute("aria-controls")).hidden = !on;
-      if (on && focus) tabs[i].focus();
-    }
-    state.tab = key;
+  // tab sets (tutorials by role, pictures by tool): one button and one panel per key, one panel shown at a time
+  function addTab(list, panels, ids, key, name, count, choose) {
+    var tab = el("button", "tab");
+    tab.type = "button"; tab.id = ids.tab + key;
+    tab.setAttribute("role", "tab");
+    tab.setAttribute("aria-controls", ids.panel + key);
+    tab.setAttribute("data-key", key);
+    tab.appendChild(el("span", "tab-name", name));
+    tab.appendChild(el("span", "tab-count", count));
+    tab.addEventListener("click", function () { choose(key, false); });
+    list.appendChild(tab);
+    var panel = el("div", ids.cls);
+    panel.id = ids.panel + key;
+    panel.setAttribute("role", "tabpanel");
+    panel.setAttribute("aria-labelledby", tab.id);
+    panels.appendChild(panel);
+    return { tab: tab, panel: panel };
   }
 
-  function tabKeys(e) {
-    var keys = ROLES.map(function (r) { return r[0]; });
-    var i = keys.indexOf(state.tab);
-    if (i < 0) i = 0;
-    var j;
-    if (e.key === "ArrowRight") j = (i + 1) % keys.length;
-    else if (e.key === "ArrowLeft") j = (i + keys.length - 1) % keys.length;
-    else if (e.key === "Home") j = 0;
-    else if (e.key === "End") j = keys.length - 1;
-    else return;
-    e.preventDefault();
-    selectTab(keys[j], true);
+  function showTab(list, key, focus) {
+    var tabs = list.querySelectorAll("[role=tab]");
+    for (var i = 0; i < tabs.length; i++) {
+      var on = tabs[i].getAttribute("data-key") === key;
+      tabs[i].setAttribute("aria-selected", on ? "true" : "false");
+      tabs[i].tabIndex = on ? 0 : -1;
+      byId(tabs[i].getAttribute("aria-controls")).hidden = !on;
+      if (on && focus) tabs[i].focus();
+    }
+  }
+
+  // arrows, Home and End move from the selected tab
+  function tabKeys(list, choose) {
+    list.addEventListener("keydown", function (e) {
+      var tabs = list.querySelectorAll("[role=tab]"), n = tabs.length, i = 0, j;
+      for (var k = 0; k < n; k++) if (tabs[k].getAttribute("aria-selected") === "true") i = k;
+      if (e.key === "ArrowRight") j = (i + 1) % n;
+      else if (e.key === "ArrowLeft") j = (i + n - 1) % n;
+      else if (e.key === "Home") j = 0;
+      else if (e.key === "End") j = n - 1;
+      else return;
+      e.preventDefault();
+      choose(tabs[j].getAttribute("data-key"), true);
+    });
+  }
+
+  // un seul role affiche a la fois : l'onglet choisi reste choisi quand la langue change
+  function selectTab(key, focus) {
+    showTab(byId("tabs"), key, focus);
+    state.tab = key;
   }
 
   function renderTutos() {
@@ -374,28 +411,17 @@
         for (var f = 0; f < groups.length; f++) if (groups[f].length) { state.tab = keys[f]; break; }
       }
       ROLES.forEach(function (r, i) {
-        var tab = el("button", "tab");
-        tab.type = "button"; tab.id = "tab-" + r[0];
-        tab.setAttribute("role", "tab");
-        tab.setAttribute("aria-controls", "panel-" + r[0]);
-        tab.setAttribute("data-role", r[0]);
-        tab.appendChild(el("span", "tab-name", r[1][state.lang]));
-        tab.appendChild(el("span", "tab-count", countText(groups[i].length)));
-        tab.addEventListener("click", function () { selectTab(r[0], false); });
-        tabs.appendChild(tab);
-        var panel = el("div", "tabpanel");
-        panel.id = "panel-" + r[0];
-        panel.setAttribute("role", "tabpanel");
-        panel.setAttribute("aria-labelledby", "tab-" + r[0]);
+        var t = addTab(tabs, panels, { tab: "tab-", panel: "panel-", cls: "tabpanel" },
+                       r[0], r[1][state.lang], countText(groups[i].length), selectTab);
+        t.tab.setAttribute("data-role", r[0]);
         if (groups[i].length) {
           var grid = el("div", "videos");
           groups[i].forEach(function (c) { grid.appendChild(c); });
-          panel.appendChild(grid);
+          t.panel.appendChild(grid);
         } else {
-          panel.tabIndex = 0;
-          panel.appendChild(el("p", "intro", LABELS[state.lang].none));
+          t.panel.tabIndex = 0;
+          t.panel.appendChild(el("p", "intro", LABELS[state.lang].none));
         }
-        panels.appendChild(panel);
       });
       selectTab(state.tab, false);
     }
@@ -403,6 +429,160 @@
     pu = safeUrl(pu, "https://");
     pl.hidden = !pu;
     if (pu) pl.firstChild.href = pu;
+  }
+
+  /* pictures of the tools (data/captures.json) */
+  function isPicture(p) {
+    return typeof p === "string" && p.indexOf(PICTURES) === 0 && /^[\w./-]+$/.test(p) && p.indexOf("..") < 0;
+  }
+  function isSize(n) {
+    return typeof n === "number" && n > 0 && Math.floor(n) === n;
+  }
+  function inBoth(o) {
+    return !!o && typeof o.fr === "string" && !!o.fr && typeof o.en === "string" && !!o.en;
+  }
+
+  // the tools that have at least one complete picture; anything else is left out without an error
+  function pictureTools() {
+    var list = state.captures && state.captures.outils, out = [], seen = [];
+    if (!Array.isArray(list)) return out;
+    list.forEach(function (t) {
+      if (!t || typeof t.id !== "string" || !/^[a-z0-9-]+$/.test(t.id) || seen.indexOf(t.id) !== -1) return;
+      if (typeof t.nom !== "string" || !t.nom || !Array.isArray(t.images)) return;
+      var images = t.images.filter(function (s) {
+        return !!s && !!s.src && isPicture(s.src.fr) && (s.src.en == null || isPicture(s.src.en)) &&
+               isSize(s.w) && isSize(s.h) && inBoth(s.titre) && inBoth(s.texte);
+      });
+      if (!images.length) return;
+      seen.push(t.id);
+      out.push({ id: t.id, name: t.nom, tall: !!t.tall, images: images });
+    });
+    return out;
+  }
+
+  // calls fn once, when the node comes near the screen: the browser's own lazy margin is a few thousand
+  // pixels, enough to load the first tab's pictures as soon as the page opens
+  function whenNear(node, fn) {
+    if (typeof IntersectionObserver !== "function") { fn(); return; }
+    var io = new IntersectionObserver(function (seen) {
+      if (seen.some(function (e) { return e.isIntersecting; })) { io.disconnect(); fn(); }
+    }, { rootMargin: "200px 0px" });
+    io.observe(node);
+  }
+
+  function pictureGrid(tool) {
+    var grid = el("div", "ggrid " + (tool.tall ? "tall" : "avant")), waiting = [];
+    tool.images.forEach(function (s, k) {
+      var fig = el("figure", "shotfig"), btn = el("button"), img = el("img", s.fit ? "fit" : ""), cap = el("figcaption");
+      btn.type = "button";
+      btn.setAttribute("aria-label", LABELS[state.lang].enlarge + tool.name + ", " + pick(s.titre, state.lang));
+      // lazy before src, or the request leaves at once
+      img.loading = "lazy"; img.decoding = "async"; img.alt = "";
+      img.width = s.w; img.height = s.h;
+      waiting.push([img, pick(s.src, state.lang)]);
+      btn.appendChild(img);
+      btn.addEventListener("click", function () { openPicture(tool, k, btn); });
+      cap.appendChild(el("strong", null, pick(s.titre, state.lang)));
+      cap.appendChild(document.createTextNode(". " + pick(s.texte, state.lang)));
+      fig.appendChild(btn); fig.appendChild(cap);
+      grid.appendChild(fig);
+    });
+    whenNear(grid, function () {
+      waiting.forEach(function (w) { w[0].src = w[1]; });
+    });
+    return grid;
+  }
+
+  // a panel gets its pictures when it first opens: a closed tab asks nothing from the network
+  function selectPictures(key, focus) {
+    state.gtab = key;
+    showTab(byId("gtabs"), key, focus);
+    var panel = byId("gpanel-" + key);
+    state.tools.forEach(function (t) {
+      if (t.id === key && !panel.firstChild) panel.appendChild(pictureGrid(t));
+    });
+  }
+
+  function cardLink(tool) {
+    var card = byId("outil-" + tool.id);
+    var links = card && card.querySelector(".links");
+    if (!links) return;
+    var a = el("a", "see-images", LABELS[state.lang].pics);
+    a.href = "#images";
+    a.addEventListener("click", function () { selectPictures(tool.id, false); });
+    links.appendChild(a);
+  }
+
+  function renderImages() {
+    var tabs = byId("gtabs"), panels = byId("gpanels");
+    var old = document.querySelectorAll(".see-images");
+    for (var i = 0; i < old.length; i++) old[i].parentNode.removeChild(old[i]);
+    tabs.textContent = ""; panels.textContent = "";
+    var tools = state.tools = pictureTools();
+    byId("images").hidden = byId("nav-images").hidden = tools.length === 0;
+    if (!tools.length) return;
+    var kept = tools.some(function (t) { return t.id === state.gtab; });
+    tools.forEach(function (t) {
+      var n = t.images.length;
+      addTab(tabs, panels, { tab: "gtab-", panel: "gpanel-", cls: "gpanel" }, t.id, t.name,
+             n + " " + LABELS[state.lang][n === 1 ? "pic" : "picsMany"], selectPictures);
+      cardLink(t);
+    });
+    selectPictures(kept ? state.gtab : tools[0].id, false);
+  }
+
+  function showPicture() {
+    var tool = viewer.tool, s = tool.images[viewer.pos], l = state.lang, img = byId("lb-img");
+    var title = pick(s.titre, l);
+    byId("lb-view").classList.remove("zoom");
+    img.width = s.w; img.height = s.h;
+    img.src = pick(s.src, l);
+    img.alt = tool.name + ", " + title;
+    byId("lb-t").textContent = tool.name + " \u00b7 " + title;
+    byId("lb-n").textContent = (viewer.pos + 1) + " / " + tool.images.length;
+    byId("lb-p").textContent = pick(s.texte, l);
+    byId("lb-prev").setAttribute("aria-label", LABELS[l].prev);
+    byId("lb-next").setAttribute("aria-label", LABELS[l].next);
+    byId("lb-x").textContent = LABELS[l].close;
+  }
+  function openPicture(tool, pos, from) {
+    viewer.tool = tool; viewer.pos = pos; viewer.from = from;
+    showPicture();
+    byId("lb").showModal();
+  }
+  function step(d) {
+    var n = viewer.tool.images.length;
+    viewer.pos = (viewer.pos + d + n) % n;
+    showPicture();
+  }
+
+  function initViewer() {
+    var lb = byId("lb"), view = byId("lb-view"), img = byId("lb-img"), x0 = null;
+    byId("lb-prev").addEventListener("click", function () { step(-1); });
+    byId("lb-next").addEventListener("click", function () { step(1); });
+    byId("lb-x").addEventListener("click", function () { lb.close(); });
+    lb.addEventListener("close", function () {
+      if (viewer.from && viewer.from.isConnected) viewer.from.focus({ preventScroll: true });
+    });
+    lb.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight") step(1);
+      else if (e.key === "ArrowLeft") step(-1);
+    });
+    // a tap on the picture zooms it, a tap beside it closes the view
+    view.addEventListener("click", function (e) {
+      if (e.target === img) view.classList.toggle("zoom");
+      else lb.close();
+    });
+    // swipe, except while zoomed (the finger then moves the picture)
+    view.addEventListener("touchstart", function (e) {
+      x0 = e.touches.length === 1 && !view.classList.contains("zoom") ? e.touches[0].clientX : null;
+    }, { passive: true });
+    view.addEventListener("touchend", function (e) {
+      if (x0 == null) return;
+      var d = e.changedTouches[0].clientX - x0;
+      x0 = null;
+      if (Math.abs(d) > 50) step(d < 0 ? 1 : -1);
+    });
   }
 
   function applyLang(lang) {
@@ -427,7 +607,7 @@
       n = btns[i];
       n.setAttribute("aria-pressed", n.getAttribute("data-set-lang") === lang ? "true" : "false");
     }
-    renderMeta(); renderNews(); renderTheatres(); renderTutos();
+    renderMeta(); renderNews(); renderTheatres(); renderTutos(); renderImages();
   }
 
   function getJson(url) {
@@ -449,7 +629,9 @@
       });
     });
 
-    document.getElementById("tabs").addEventListener("keydown", tabKeys);
+    tabKeys(byId("tabs"), selectTab);
+    tabKeys(byId("gtabs"), selectPictures);
+    initViewer();
 
     var toggle = document.querySelector(".navtoggle");
     var nav = document.getElementById("nav");
@@ -465,6 +647,7 @@
     getJson("data/annonces.json").then(function (d) { state.annonces = d; renderNews(); });
     getJson("data/theatres.json").then(function (d) { state.theatres = d; renderTheatres(); });
     getJson("data/tutoriels.json").then(function (d) { state.tutos = d; renderTutos(); });
+    getJson("data/captures.json").then(function (d) { state.captures = d; renderImages(); });
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);

@@ -27,6 +27,7 @@
 <nav id="nav" aria-label="Navigation">
 <a href="#cycle"><span data-l="fr">Comment ça s'enchaîne</span><span data-l="en">How it fits together</span></a>
 <a href="#outils"><span data-l="fr">Les outils</span><span data-l="en">The tools</span></a>
+<a id="nav-images" href="#images" hidden><span data-l="fr">En images</span><span data-l="en">In pictures</span></a>
 <a href="#commencer"><span data-l="fr">Par où commencer</span><span data-l="en">Where to start</span></a>
 <a href="#tutoriels"><span data-l="fr">Tutoriels</span><span data-l="en">Tutorials</span></a>
 <a href="#theatres"><span data-l="fr">Théâtres</span><span data-l="en">Theatres</span></a>
@@ -97,7 +98,7 @@
 </div>
 </article>
 <article class="card" id="outil-mt">
-<img class="shot" src="assets/img/mt-accueil.jpg" width="1600" height="778" data-alt-fr="Mission Tools, l'accueil" data-alt-en="Mission Tools, the home screen" alt="Mission Tools, l'accueil" style="object-position:left top" loading="lazy" decoding="async">
+<img class="shot" src="assets/img/mt-accueil.jpg" width="1600" height="944" data-alt-fr="Mission Tools, l'accueil" data-alt-en="Mission Tools, the home screen" alt="Mission Tools, l'accueil" style="object-position:left top" loading="lazy" decoding="async">
 <div class="card-body">
 <div class="card-head"><img src="assets/img/insigne-mission-tools-256.png" width="56" height="56" alt=""><div><h3>Mission Tools </h3><p class="meta" data-repo="dcs-mission-tools"></p></div></div>
 <p><span data-l="fr">Retoucher un .miz sans l'éditeur : emports, météo, plan radio, changement de pays des unités.</span><span data-l="en">Edit a .miz without the editor: loadouts, weather, radio plan, changing the units' country.</span></p>
@@ -121,6 +122,14 @@
 </div>
 </article>
 </div>
+</div>
+</section>
+
+<section class="light" id="images" hidden>
+<div class="wrap stack">
+<h2><span data-l="fr">En images</span><span data-l="en">In pictures</span></h2>
+<div class="gtabs" id="gtabs" role="tablist" aria-label="Captures par outil" data-label-fr="Captures par outil" data-label-en="Screenshots by tool"></div>
+<div id="gpanels"></div>
 </div>
 </section>
 
@@ -192,5 +201,11 @@
 </section>
 </div>
 </footer>
+
+<dialog class="lb" id="lb" aria-labelledby="lb-t">
+<div class="lb-top"><span class="t" id="lb-t"></span><span class="n" id="lb-n"></span><button type="button" id="lb-x"></button></div>
+<div class="lb-view" id="lb-view"><img id="lb-img" width="1600" height="1000" alt=""></div>
+<div class="lb-bot"><button type="button" id="lb-prev">&larr;</button><p id="lb-p"></p><button type="button" id="lb-next">&rarr;</button></div>
+</dialog>
 </body>
 </html>

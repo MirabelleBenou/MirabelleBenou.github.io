@@ -13,6 +13,11 @@ The tools' versions and the latest releases shown on the site are updated every 
 
 ## Unreleased
 
+**New section: "In pictures"**
+- Screenshots of the six tools, one tab per tool, three to six captioned pictures each, in French and English where the tool has both. Tap a picture to see it full screen; arrows or a swipe move to the next one. Each tool's card links to its tab. A tab's pictures load only when it opens.
+- The pictures of the tool cards and of the top of the page now show the versions online: Ready Room 2, Mission Plan 2.5, Mission Tools 3, Mission Map 1.2.
+- The menu becomes a button below 1,340 px, and the header stays on one line at every width.
+
 **Theatres table: F10 map tiles brought up to date**
 - Alt and Sat now shown separately for six theatres: Olympus Alt tiles are kept for Caucasus, Nevada and Persian Gulf, and will be redone for Normandy and Mariana Islands (now available there); our Sat tiles are to come.
 

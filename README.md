@@ -17,13 +17,15 @@ index.html                 la page, bilingue FR/EN · the page, bilingual
 404.html                   page d'erreur · error page
 favicon.svg
 assets/css/site.css        styles
-assets/js/site.js          langue, versions, annonces, théâtres, tutoriels · language, versions, announcements, theatres, tutorials
-assets/img/                captures, insignes, image de partage · screenshots, badges, share image
+assets/js/site.js          langue, versions, annonces, théâtres, tutoriels, images · language, versions, announcements, theatres, tutorials, pictures
+assets/img/                images des cartes, insignes, image de partage · card pictures, badges, share image
+assets/captures/           captures de la section « En images » · screenshots of the "In pictures" section
 assets/fonts/              Oswald et Inter (licences OFL incluses) · Oswald and Inter (OFL licences included)
 data/versions.json         dernières versions des outils (écrit par l'action) · latest tool versions (written by the workflow)
 data/annonces.json         nouveautés écrites à la main · hand-written news
 data/theatres.json         table des théâtres et tampon d'état (tenue à la main) · theatres table and status stamps (hand-maintained)
 data/tutoriels.json        vidéos de la section Tutoriels · videos of the Tutorials section
+data/captures.json         captures de la section « En images », titres et légendes · screenshots of "In pictures", titles and captions
 .github/workflows/         versions.yml (versions), tests.yml (tests)
 .github/scripts/versions.py
 tests/                     python3 -m unittest
