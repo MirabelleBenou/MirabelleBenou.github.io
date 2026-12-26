@@ -13,6 +13,9 @@ The tools' versions and the latest releases shown on the site are updated every 
 
 ## Unreleased
 
+**Mission Plan 2.5 and Mission Tools 3 announced**
+- New announcement, on one line: MP-V2.5.0, MT-V3.0.0 and MT-V3.1.0, linked to the tools section.
+
 **The film: "Prepare, fly, debrief"**
 - The Tutorials section opens on the 100-second film of Mission Plan and the Ready Room, before the overview video; each language shows its own version.
 

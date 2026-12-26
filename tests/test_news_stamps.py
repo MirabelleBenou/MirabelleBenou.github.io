@@ -114,7 +114,7 @@ class NewsTest(PageBase):
 
     def test_shipped_rr_v2_announcement_groups_its_releases(self):
         data = load_json("data", "annonces.json")["annonces"]
-        rr = data[0]
+        rr = next(a for a in data if "RR-V2.0.0" in a.get("remplace", []))      # une plus recente peut passer au-dessus
         self.assertEqual(rr["date"], "2026-12-20")
         self.assertEqual(rr["remplace"], ["RR-V2.0.0", "RR-V2.0.1"])
         self.assertEqual(rr["lien"], "https://github.com/MirabelleBenou/dcs-squadron-ready-room/releases/tag/RR-V2.0.0")
@@ -123,8 +123,7 @@ class NewsTest(PageBase):
         for lang in ("fr", "en"):
             page = self.open(lang, routes=routes(vers))
             r = rows(page)
-            self.assertIn(rr["nom"][lang], r[0])
-            self.assertIn(rr["texte"][lang], r[0])
+            self.assertEqual(sum(rr["nom"][lang] in x and rr["texte"][lang] in x for x in r), 1)
             self.assertFalse(any("RR-V2.0" in x for x in r))
 
     def test_shipped_announcements_charts_then_syria(self):

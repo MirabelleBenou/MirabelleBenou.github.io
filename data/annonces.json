@@ -1,6 +1,27 @@
 {
  "annonces": [
   {
+   "date": "2026-12-24",
+   "nom": {
+    "fr": "Mission Plan et Mission Tools",
+    "en": "Mission Plan and Mission Tools"
+   },
+   "texte": {
+    "fr": "V2.5 et V3 : tout le travail s'ouvre et se sauvegarde d'un geste",
+    "en": "V2.5 and V3: open and save the whole work in one go"
+   },
+   "suite": {
+    "fr": "Mission Plan : un parcours par rôle, un Route Planner plus net, le thème « Salle des cartes ». Mission Tools : une seule mission pour les quatre outils, les canaux radio en grille.",
+    "en": "Mission Plan: a path for each role, a clearer Route Planner, the \"Chart room\" theme. Mission Tools: one mission for the four tools, radio channels in a grid."
+   },
+   "lien": "#outils",
+   "remplace": [
+    "MP-V2.5.0",
+    "MT-V3.0.0",
+    "MT-V3.1.0"
+   ]
+  },
+  {
    "date": "2026-12-20",
    "nom": {
     "fr": "Squadron Ready Room",
