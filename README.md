@@ -4,7 +4,7 @@
 
 **EN** — The hub of the Squadron Ready Room suite: free tools for DCS World, to prepare the mission, fly it and debrief it. The site: https://mirabellebenou.github.io/
 
-☕ Ces outils sont gratuits et libres, et le resteront. S'ils vous rendent service, vous pouvez [soutenir le projet sur Ko-fi](https://ko-fi.com/mirabellebenou), sans rien attendre en retour. · These tools are free and open source, and will stay that way. If they help you, you can [support the project on Ko-fi](https://ko-fi.com/mirabellebenou), with nothing expected in return.
+☕ Ces outils sont gratuits et libres, et le resteront. S'ils vous rendent service, vous pouvez [soutenir le projet sur Ko-fi](https://ko-fi.com/mirabellebenou). · These tools are free and open source, and will stay that way. If they help you, you can [support the project on Ko-fi](https://ko-fi.com/mirabellebenou).
 
 DCS World est une marque d'Eagle Dynamics ; ces outils n'en sont pas affiliés. · DCS World is a trademark of Eagle Dynamics; these tools are not affiliated with it.
 
