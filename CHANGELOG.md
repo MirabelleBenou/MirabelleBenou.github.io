@@ -19,6 +19,9 @@ The tools' versions and the latest releases shown on the site are updated every 
 - The menu becomes a button below 1,340 px, and the header stays on one line at every width.
 - Credit added for the front-view aircraft drawings seen in two pictures: Goldwolf, DCS Reference Guide.
 
+**Support the project**
+- A Ko-fi link at the bottom of the page. The tools are free and will stay free.
+
 **Theatres table: F10 map tiles brought up to date**
 - Alt and Sat now shown separately for six theatres: Olympus Alt tiles are kept for Caucasus, Nevada and Persian Gulf, and will be redone for Normandy and Mariana Islands (now available there); our Sat tiles are to come.
 
