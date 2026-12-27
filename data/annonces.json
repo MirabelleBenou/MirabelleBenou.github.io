@@ -1,6 +1,25 @@
 {
  "annonces": [
   {
+   "date": "2026-12-27",
+   "nom": {
+    "fr": "Mission Plan",
+    "en": "Mission Plan"
+   },
+   "texte": {
+    "fr": "V2.6 : le thème Archives, le briefing envoyé à la Ready Room",
+    "en": "V2.6: the Archives theme, the briefing sent to the Ready Room"
+   },
+   "suite": {
+    "fr": "Fonds satellite au Route Planner, symboles en silhouettes, écrans plus lisibles sur tablette et téléphone.",
+    "en": "Satellite backgrounds in the Route Planner, silhouette symbols, screens easier to read on tablet and phone."
+   },
+   "lien": "https://github.com/MirabelleBenou/dcs-mission-plan/releases/tag/MP-V2.6.0",
+   "remplace": [
+    "MP-V2.6.0"
+   ]
+  },
+  {
    "date": "2026-12-24",
    "nom": {
     "fr": "Mission Plan et Mission Tools",

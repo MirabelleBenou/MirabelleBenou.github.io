@@ -11,11 +11,11 @@ Each release is a GitHub release tagged `HUB-V<major>.<minor>.<patch>`:
 
 The tools' versions and the latest releases shown on the site are updated every day by an action, without a release of the hub.
 
-## Unreleased
+## HUB-V1.7.0 — 2026-12-27
 
 **New section: "In pictures"**
 - Screenshots of the six tools, one tab per tool, three to six captioned pictures each, in French and English where the tool has both. Tap a picture to see it full screen; arrows or a swipe move to the next one. Each tool's card links to its tab. A tab's pictures load only when it opens.
-- The pictures of the tool cards and of the top of the page now show the versions online: Ready Room 2, Mission Plan 2.5, Mission Tools 3, Mission Map 1.2.
+- The pictures of the tool cards and of the top of the page now show the versions online: Ready Room 2, Mission Plan 2.6, Mission Tools 3, Mission Map 1.2.
 - The menu becomes a button below 1,340 px, and the header stays on one line at every width.
 - Credit added for the front-view aircraft drawings seen in two pictures: Goldwolf, DCS Reference Guide.
 
@@ -27,6 +27,9 @@ The tools' versions and the latest releases shown on the site are updated every 
 
 **Mission Plan 2.5 and Mission Tools 3 announced**
 - New announcement, on one line: MP-V2.5.0, MT-V3.0.0 and MT-V3.1.0, linked to the tools section.
+
+**Mission Plan 2.6 announced**
+- New announcement, on one line: MP-V2.6.0: the Archives theme and the briefing sent to the Ready Room; second line: satellite backgrounds, silhouette symbols, tablet and phone.
 
 **The film: "Prepare, fly, debrief"**
 - The Tutorials section opens on the 100-second film of Mission Plan and the Ready Room, before the overview video; each language shows its own version.
