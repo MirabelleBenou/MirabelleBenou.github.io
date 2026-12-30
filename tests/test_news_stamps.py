@@ -113,15 +113,16 @@ class NewsTest(PageBase):
         self.assertEqual(self.errors, [])
 
     def test_shipped_rr_v2_announcement_groups_its_releases(self):
-        data = load_json("data", "annonces.json")["annonces"]
-        rr = next(a for a in data if "RR-V2.0.0" in a.get("remplace", []))      # une plus recente peut passer au-dessus
+        # les annonces jusqu'au 20 decembre : trois lignes seulement, des annonces plus recentes la pousseraient dehors
+        data = [a for a in load_json("data", "annonces.json")["annonces"] if a["date"] <= "2026-12-20"]
+        rr = next(a for a in data if "RR-V2.0.0" in a.get("remplace", []))
         self.assertEqual(rr["date"], "2026-12-20")
         self.assertEqual(rr["remplace"], ["RR-V2.0.0", "RR-V2.0.1"])
         self.assertEqual(rr["lien"], "https://github.com/MirabelleBenou/dcs-squadron-ready-room/releases/tag/RR-V2.0.0")
         vers = versions(**{
             "dcs-squadron-ready-room": release("RR-V2.0.1", "2026-12-20T18:06:03Z")})
         for lang in ("fr", "en"):
-            page = self.open(lang, routes=routes(vers))
+            page = self.open(lang, routes=routes(vers, {"annonces": data}))
             r = rows(page)
             self.assertEqual(sum(rr["nom"][lang] in x and rr["texte"][lang] in x for x in r), 1)
             self.assertFalse(any("RR-V2.0" in x for x in r))
@@ -350,7 +351,7 @@ class NewsTest(PageBase):
 class StampTest(PageBase):
     def theatres(self, globals_):
         row = lambda nom, g: {"nom": {"fr": nom, "en": nom}, **({} if g is None else {"global": g}),
-                              **{k: {"etat": "complet", "fr": "x", "en": "x"} for k in ("mpmm", "tuiles", "balises", "fond", "ac")}}
+                              **{k: {"etat": "complet", "fr": "x", "en": "x"} for k in ("mpmm", "tuiles", "balises", "fond", "mg", "ac")}}
         return {"theatres": [row("T%d" % i, g) for i, g in enumerate(globals_)]}
 
     def stamps(self, page):
@@ -395,7 +396,7 @@ class StampTest(PageBase):
         self.assertEqual(got[:-1], [None] * len(bad))
         self.assertEqual(got[-1], "COMPLET")
         # la ligne sans tampon reste complete
-        self.assertEqual(page.locator("#theatres-body tr").first.locator("td").count(), 5)
+        self.assertEqual(page.locator("#theatres-body tr").first.locator("td").count(), 6)
         self.assertEqual(self.errors, [])
 
     def test_legend(self):

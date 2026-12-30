@@ -85,6 +85,14 @@ html[lang="fr"] [data-l="en"],html[lang="en"] [data-l="fr"]{display:none!importa
 .meta{font-size:13px;color:var(--ink3)}
 .meta:empty{display:none}
 .links{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px 16px;font-weight:600;font-size:15px;padding-top:6px}
+/* the Ready Room links the other tools: its card takes the whole width, picture beside the text */
+@media (min-width:720px){
+  .card.wide{grid-column:1/-1;flex-direction:row}
+  .card.wide .shot{width:55%;aspect-ratio:16/9;align-self:stretch;height:auto}
+  .card.wide .card-body{padding:28px 32px;gap:14px;justify-content:center}
+  .card.wide .links{margin-top:0}
+  .card.wide h3{font-size:24px}
+}
 .role{border:1px solid var(--edge);border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:10px;color:var(--mist)}
 .role h3{font-size:20px;color:var(--gold)}
 .role p{line-height:1.55}
@@ -112,8 +120,9 @@ html[lang="fr"] [data-l="en"],html[lang="en"] [data-l="fr"]{display:none!importa
 .tab[aria-selected="true"] .tab-count{color:var(--mist)}
 
 /* pictures by tool */
-.gtabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
-.gtabs .tab{background:#fff}
+.gtabs{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.gtabs .tab{background:#fff;padding:11px 12px}
+.gtabs .tab-name{font-size:16px}
 .gtabs .tab[aria-selected="true"]{background:var(--navy)}
 .gpanel{display:flex;flex-direction:column;gap:18px}
 .gpanel[hidden]{display:none}
@@ -205,7 +214,7 @@ html[lang="fr"] [data-l="en"],html[lang="en"] [data-l="fr"]{display:none!importa
 .nf h1{font-family:Oswald,sans-serif;font-weight:600;font-size:clamp(32px,8vw,48px);color:var(--cream);margin-bottom:12px}
 .nf p{margin-bottom:20px}
 
-@media (max-width:1100px){.gtabs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:1100px){.gtabs{grid-template-columns:repeat(4,minmax(0,1fr))}}
 /* eight menu links: one line from 1,340 px, the menu button below */
 @media (max-width:1339px){
   .lang{order:2}
@@ -221,8 +230,9 @@ html[lang="fr"] [data-l="en"],html[lang="en"] [data-l="fr"]{display:none!importa
   .light,.white,.navy{padding:44px var(--pad)}
   .tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
   .tab{padding:10px 12px}
-  .gtabs .tab{padding:9px 10px;min-height:44px}
-  .gtabs .tab-name{font-size:16px}
+  .gtabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .gtabs .tab{min-height:44px}
+  .gtabs .tab:first-child{grid-column:1/-1}
   .ggrid,.ggrid.avant,.ggrid.tall{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(-1*var(--pad));padding:0 var(--pad) 8px;scroll-padding:0 var(--pad)}
   .ggrid .shotfig{flex:0 0 86%;scroll-snap-align:start}
   .ggrid.tall .shotfig{flex-basis:70%}

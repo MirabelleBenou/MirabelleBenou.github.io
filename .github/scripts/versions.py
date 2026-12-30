@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Tient data/versions.json a jour depuis les dernieres releases des six depots.
-Keeps data/versions.json up to date from the latest releases of the six repos.
+"""Tient data/versions.json a jour depuis les dernieres releases des sept depots.
+Keeps data/versions.json up to date from the latest releases of the seven repos.
 
 Bibliotheque standard seule. Codes de sortie : 0 = fichier ecrit (voir les tags
 changes sur la sortie standard), 10 = rien a commiter, autre = erreur.
@@ -17,6 +17,7 @@ REPOS = [
     "dcs-squadron-ready-room",
     "dcs-mission-plan",
     "dcs-mission-map",
+    "dcs-mission-generator",
     "dcs-mission-tools",
     "dcs-airfield-charts",
     "dcs-squadron-ready-room-agent",

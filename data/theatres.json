@@ -26,6 +26,11 @@
     "fr": "Complet",
     "en": "Complete"
    },
+   "mg": {
+    "etat": "complet",
+    "fr": "Complet",
+    "en": "Complete"
+   },
    "ac": {
     "etat": "complet",
     "fr": "82 terrains",
@@ -57,6 +62,11 @@
     "etat": "complet",
     "fr": "Complet",
     "en": "Complete"
+   },
+   "mg": {
+    "etat": "partiel",
+    "fr": "Édition, sans le terrain",
+    "en": "Editing, without the terrain"
    },
    "ac": {
     "etat": "complet",
@@ -90,6 +100,11 @@
     "fr": "Complet",
     "en": "Complete"
    },
+   "mg": {
+    "etat": "partiel",
+    "fr": "Édition, sans le terrain",
+    "en": "Editing, without the terrain"
+   },
    "ac": {
     "etat": "complet",
     "fr": "21 terrains",
@@ -121,6 +136,11 @@
     "etat": "complet",
     "fr": "Complet",
     "en": "Complete"
+   },
+   "mg": {
+    "etat": "partiel",
+    "fr": "Édition, sans le terrain",
+    "en": "Editing, without the terrain"
    },
    "ac": {
     "etat": "a-venir",
@@ -154,6 +174,11 @@
     "fr": "Complet",
     "en": "Complete"
    },
+   "mg": {
+    "etat": "partiel",
+    "fr": "Édition, sans le terrain",
+    "en": "Editing, without the terrain"
+   },
    "ac": {
     "etat": "a-venir",
     "fr": "À venir",
@@ -185,6 +210,11 @@
     "etat": "complet",
     "fr": "Complet",
     "en": "Complete"
+   },
+   "mg": {
+    "etat": "partiel",
+    "fr": "Édition, sans le terrain",
+    "en": "Editing, without the terrain"
    },
    "ac": {
     "etat": "bloque",
@@ -218,6 +248,11 @@
     "fr": "Complet",
     "en": "Complete"
    },
+   "mg": {
+    "etat": "partiel",
+    "fr": "Édition, sans le terrain",
+    "en": "Editing, without the terrain"
+   },
    "ac": {
     "etat": "a-venir",
     "fr": "À venir",
@@ -249,6 +284,11 @@
     "etat": "a-venir",
     "fr": "À venir (source à trouver)",
     "en": "To come (source needed)"
+   },
+   "mg": {
+    "etat": "partiel",
+    "fr": "Édition, sans le terrain",
+    "en": "Editing, without the terrain"
    },
    "ac": {
     "etat": "a-venir",
@@ -282,6 +322,11 @@
     "fr": "Complet",
     "en": "Complete"
    },
+   "mg": {
+    "etat": "partiel",
+    "fr": "Édition, sans le terrain",
+    "en": "Editing, without the terrain"
+   },
    "ac": {
     "etat": "a-venir",
     "fr": "À venir",
@@ -313,6 +358,11 @@
     "etat": "complet",
     "fr": "Complet",
     "en": "Complete"
+   },
+   "mg": {
+    "etat": "partiel",
+    "fr": "Édition, sans le terrain",
+    "en": "Editing, without the terrain"
    },
    "ac": {
     "etat": "a-venir",
@@ -346,6 +396,11 @@
     "fr": "Complet",
     "en": "Complete"
    },
+   "mg": {
+    "etat": "partiel",
+    "fr": "Édition, sans le terrain",
+    "en": "Editing, without the terrain"
+   },
    "ac": {
     "etat": "a-venir",
     "fr": "À venir",
@@ -377,6 +432,11 @@
     "etat": "complet",
     "fr": "Complet",
     "en": "Complete"
+   },
+   "mg": {
+    "etat": "partiel",
+    "fr": "Édition, sans le terrain",
+    "en": "Editing, without the terrain"
    },
    "ac": {
     "etat": "bloque",
@@ -410,6 +470,11 @@
     "fr": "Non prévu",
     "en": "Not planned"
    },
+   "mg": {
+    "etat": "non-prevu",
+    "fr": "Non prévu",
+    "en": "Not planned"
+   },
    "ac": {
     "etat": "non-prevu",
     "fr": "Non prévu",
@@ -438,6 +503,11 @@
     "en": "Not planned"
    },
    "fond": {
+    "etat": "non-prevu",
+    "fr": "Non prévu",
+    "en": "Not planned"
+   },
+   "mg": {
     "etat": "non-prevu",
     "fr": "Non prévu",
     "en": "Not planned"

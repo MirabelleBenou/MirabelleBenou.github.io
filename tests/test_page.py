@@ -80,11 +80,11 @@ class PageTest(PageBase):
         ids = page.eval_on_selector_all("main > section, footer section", "els => els.map(e => e.id)")
         self.assertEqual(ids, SECTIONS)
         self.assertEqual(page.locator("header.top").count(), 1)
-        # six cartes, version lue dans data/versions.json
+        # sept cartes, version lue dans data/versions.json
         versions = json.load(open(os.path.join(ROOT, "data", "versions.json"), encoding="utf-8"))["outils"]
         cards = page.locator("article.card")
-        self.assertEqual(cards.count(), 6)
-        for i in range(6):
+        self.assertEqual(cards.count(), 7)
+        for i in range(7):
             repo = cards.nth(i).locator("[data-repo]").get_attribute("data-repo")
             self.assertIn(versions[repo]["tag"], cards.nth(i).locator("[data-repo]").inner_text())
         # trois nouveautes triees par date
@@ -99,10 +99,10 @@ class PageTest(PageBase):
             self.assertTrue(any(tag in t for tag in all_tags) or any(a in t for a in annonce_texts), t)
         # table des theatres
         self.assertEqual(page.locator("#theatres-body tr").count(), 14)
-        self.assertEqual(page.locator("#theatres-body tr").first.locator("td").count(), 5)
+        self.assertEqual(page.locator("#theatres-body tr").first.locator("td").count(), 6)
         for nom in ("Iraq", "Mariana Islands WWII"):
             row = page.locator("#theatres-body tr", has=page.locator("th", has_text=nom)).last
-            self.assertEqual(row.locator(".st-non-prevu").count(), 5, nom)
+            self.assertEqual(row.locator(".st-non-prevu").count(), 6, nom)
         # rien d'indefini a l'ecran
         body = page.inner_text("body")
         self.assertNotIn("undefined", body)
@@ -189,7 +189,8 @@ class PageTest(PageBase):
 
     def test_offline_links(self):
         page = self.open("fr")
-        for card, repo in (("mp", "dcs-mission-plan"), ("mm", "dcs-mission-map"), ("mt", "dcs-mission-tools")):
+        for card, repo in (("mp", "dcs-mission-plan"), ("mm", "dcs-mission-map"), ("mg", "dcs-mission-generator"),
+                           ("mt", "dcs-mission-tools")):
             href = "https://github.com/MirabelleBenou/%s/releases/latest" % repo
             self.assertEqual(page.locator('#outil-%s a[href="%s"]' % (card, href)).count(), 1, card)
 
@@ -275,8 +276,8 @@ class NoVersionsTest(PageBase):
     def test_versions_404(self):
         page = self.open("fr", routes={"**/data/versions.json": lambda r: r.fulfill(status=404, body="not found"),
                                        "**/data/annonces.json": lambda r: r.fulfill(status=404, body="not found")})
-        self.assertEqual(page.locator("article.card").count(), 6)
-        for i in range(6):
+        self.assertEqual(page.locator("article.card").count(), 7)
+        for i in range(7):
             meta = page.locator("article.card [data-repo]").nth(i)
             txt = meta.inner_text()
             self.assertNotRegex(txt, r"V\d")
@@ -289,7 +290,7 @@ class NoVersionsTest(PageBase):
 
     def test_versions_garbage(self):
         page = self.open("en", routes={"**/data/versions.json": lambda r: r.fulfill(status=200, body="{not json")})
-        self.assertEqual(page.locator("article.card").count(), 6)
+        self.assertEqual(page.locator("article.card").count(), 7)
         self.assertEqual(self.errors, [])
 
 

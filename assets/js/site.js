@@ -5,6 +5,7 @@
     ["dcs-squadron-ready-room", "Ready Room"],
     ["dcs-mission-plan", "Mission Plan"],
     ["dcs-mission-map", "Mission Map"],
+    ["dcs-mission-generator", "Mission Generator"],
     ["dcs-mission-tools", "Mission Tools"],
     ["dcs-airfield-charts", "Airfield Charts"],
     ["dcs-squadron-ready-room-agent", "Ready Room Agent"]
@@ -14,8 +15,8 @@
     en: "Squadron Ready Room — the DCS World toolkit"
   };
   var DESCS = {
-    fr: "Six outils gratuits et open source pour DCS World : préparer la mission, la voler, la débriefer.",
-    en: "Six free, open-source tools for DCS World: plan the mission, fly it, debrief it."
+    fr: "Sept outils gratuits et open source pour DCS World : préparer la mission, la voler, la débriefer.",
+    en: "Seven free, open-source tools for DCS World: plan the mission, fly it, debrief it."
   };
   var LABELS = {
     fr: { notes: "Notes de version", watch: "Regarder sur YouTube", th: "Théâtre", see: "Voir",
@@ -265,7 +266,7 @@
       var stamp = makeStamp(r.global);
       if (stamp) { th.appendChild(document.createTextNode(" ")); th.appendChild(stamp); stamped++; }
       tr.appendChild(th);
-      ["mpmm", "tuiles", "balises", "fond", "ac"].forEach(function (k) {
+      ["mpmm", "tuiles", "balises", "fond", "mg", "ac"].forEach(function (k) {
         var c = r[k] || {};
         var td = document.createElement("td");
         var etat = /^[a-z-]+$/.test(c.etat || "") ? c.etat : "partiel";

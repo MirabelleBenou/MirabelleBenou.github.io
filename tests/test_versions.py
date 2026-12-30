@@ -30,9 +30,9 @@ class VersionsTest(unittest.TestCase):
         with open(self.path, encoding="utf-8") as fh:
             return json.load(fh)
 
-    def test_six_ok(self):
+    def test_seven_ok(self):
         changed = versions.update(self.path, lambda r: release(r))
-        self.assertEqual(len(changed), 6)
+        self.assertEqual(len(changed), 7)
         data = self.read()
         self.assertEqual(sorted(data["outils"]), sorted(REPOS))
         self.assertIn("maj", data)
@@ -40,7 +40,7 @@ class VersionsTest(unittest.TestCase):
             self.assertEqual(data["outils"][repo], release(repo))
         # une ligne par depot, cles triees
         text = open(self.path, encoding="utf-8").read()
-        self.assertEqual(len([l for l in text.splitlines() if '"tag"' in l]), 6)
+        self.assertEqual(len([l for l in text.splitlines() if '"tag"' in l]), 7)
         keys = list(data["outils"])
         self.assertEqual(keys, sorted(keys))
 
@@ -51,14 +51,14 @@ class VersionsTest(unittest.TestCase):
         changed = versions.update(self.path, lambda r: None if r == broken else release(r, 1))
         data = self.read()
         self.assertEqual(data["outils"][broken], before["outils"][broken])
-        self.assertEqual(len(changed), 5)
+        self.assertEqual(len(changed), 6)
         for repo in REPOS:
             if repo != broken:
                 self.assertEqual(data["outils"][repo], release(repo, 1))
 
     def test_404_without_previous_is_absent(self):
         changed = versions.update(self.path, lambda r: None if r == REPOS[0] else release(r))
-        self.assertEqual(len(changed), 5)
+        self.assertEqual(len(changed), 6)
         self.assertNotIn(REPOS[0], self.read()["outils"])
 
     def test_nothing_changed(self):

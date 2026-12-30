@@ -35,9 +35,9 @@ tests/                     python3 -m unittest
 
 ## Les versions · Versions
 
-**FR** — L'action `versions` tourne chaque jour à 05:17 UTC (et à la demande : onglet Actions, « Run workflow »). Pour chacun des six dépôts d'outils, elle lit la dernière release publiée, met à jour `data/versions.json` et ne commite que si un tag ou une date a changé (auteur : `github-actions[bot]`, message `versions: <tags>`). Un dépôt qui ne répond pas garde sa valeur précédente. La page lit ce fichier : aucune version n'est écrite en dur dans le HTML.
+**FR** — L'action `versions` tourne chaque jour à 05:17 UTC (et à la demande : onglet Actions, « Run workflow »). Pour chacun des sept dépôts d'outils, elle lit la dernière release publiée, met à jour `data/versions.json` et ne commite que si un tag ou une date a changé (auteur : `github-actions[bot]`, message `versions: <tags>`). Un dépôt qui ne répond pas garde sa valeur précédente. La page lit ce fichier : aucune version n'est écrite en dur dans le HTML.
 
-**EN** — The `versions` workflow runs daily at 05:17 UTC (and on demand: Actions tab, “Run workflow”). For each of the six tool repositories it reads the latest published release, updates `data/versions.json`, and commits only if a tag or a date changed (author: `github-actions[bot]`, message `versions: <tags>`). A repository that fails to answer keeps its previous value. The page reads this file: no version is hard-coded in the HTML.
+**EN** — The `versions` workflow runs daily at 05:17 UTC (and on demand: Actions tab, “Run workflow”). For each of the seven tool repositories it reads the latest published release, updates `data/versions.json`, and commits only if a tag or a date changed (author: `github-actions[bot]`, message `versions: <tags>`). A repository that fails to answer keeps its previous value. The page reads this file: no version is hard-coded in the HTML.
 
 ## Les annonces et les tampons · Announcements and stamps
 
