@@ -16,7 +16,7 @@ def load_data(name):
 
 class SeventhToolTest(PageBase):
     def test_ready_room_card_takes_the_row_and_no_row_has_a_hole(self):
-        for width in (1440, 1024):
+        for width in (390, 660, 700, 719, 720, 820, 1023, 1024, 1280, 1440):
             page = self.open("fr", width=width)
             grid = page.locator(".cards").bounding_box()
             boxes = page.eval_on_selector_all(".cards > .card", "els => els.map(e => { const r = e.getBoundingClientRect();"
@@ -28,9 +28,13 @@ class SeventhToolTest(PageBase):
             first = rows[min(rows)]
             self.assertEqual([b["id"] for b in first], ["outil-rr"], width)
             self.assertAlmostEqual(first[0]["w"], grid["width"], delta=1, msg=width)
-            # the picture stands beside the text
+            # the picture is a landscape one, beside the text from 1,024 px, above it below
             shot, text = (page.locator("#outil-rr " + s).bounding_box() for s in (".shot", ".card-body"))
-            self.assertGreaterEqual(text["x"], shot["x"] + shot["width"] - 1, width)
+            self.assertGreaterEqual(shot["width"], 1.2 * shot["height"], width)
+            if width >= 1024:
+                self.assertGreaterEqual(text["x"], shot["x"] + shot["width"] - 1, width)
+            else:
+                self.assertGreaterEqual(text["y"], shot["y"] + shot["height"] - 1, width)
             # no hole: every row goes from one edge of the grid to the other
             for row in rows.values():
                 self.assertAlmostEqual(min(b["x"] for b in row), grid["x"], delta=1, msg=(width, row))

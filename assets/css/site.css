@@ -85,9 +85,13 @@ html[lang="fr"] [data-l="en"],html[lang="en"] [data-l="fr"]{display:none!importa
 .meta{font-size:13px;color:var(--ink3)}
 .meta:empty{display:none}
 .links{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px 16px;font-weight:600;font-size:15px;padding-top:6px}
-/* the Ready Room links the other tools: its card takes the whole width, picture beside the text */
+/* the Ready Room links the other tools: its card takes the whole width; picture on top, beside the text from 1,024 px */
+.card.wide{grid-column:1/-1}
 @media (min-width:720px){
-  .card.wide{grid-column:1/-1;flex-direction:row}
+  .card.wide .shot{aspect-ratio:21/9}
+}
+@media (min-width:1024px){
+  .card.wide{flex-direction:row}
   .card.wide .shot{width:55%;aspect-ratio:16/9;align-self:stretch;height:auto}
   .card.wide .card-body{padding:28px 32px;gap:14px;justify-content:center}
   .card.wide .links{margin-top:0}

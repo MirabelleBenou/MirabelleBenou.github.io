@@ -19,7 +19,7 @@ The tools' versions and the latest releases shown on the site are updated every 
 - The theatres table has a Mission Generator column; the latest news announces the tool, and its version is updated every day like the others.
 - "One flying evening" and "I create missions" now start with Mission Generator, then Mission Tools, then the briefing. The page says seven tools.
 - Credit added: DCS Real Weather, for the cloud layers.
-- The Ready Room card takes the whole width from 720 px, picture beside the text, so that no card is left alone on its row.
+- The Ready Room card takes the whole width, so that no card is left alone on its row: picture on top, beside the text from 1,024 px.
 
 ## HUB-V1.7.0 — 2026-12-27
 
