@@ -100,9 +100,15 @@ class PageTest(PageBase):
         # table des theatres
         self.assertEqual(page.locator("#theatres-body tr").count(), 14)
         self.assertEqual(page.locator("#theatres-body tr").first.locator("td").count(), 6)
-        for nom in ("Iraq", "Mariana Islands WWII"):
+        # non prevus ailleurs, mais Mission Generator les ouvre : sa colonne (la cinquieme) dit ce qu'il en fait
+        mg = {"Iraq": ("partiel", {"fr": "Édition, sans le terrain", "en": "Editing, without the terrain"}),
+              "Mariana Islands WWII": ("complet", {"fr": "Complet", "en": "Complete"})}
+        for nom, (etat, texte) in mg.items():
             row = page.locator("#theatres-body tr", has=page.locator("th", has_text=nom)).last
-            self.assertEqual(row.locator(".st-non-prevu").count(), 6, nom)
+            self.assertEqual(row.locator(".st-non-prevu").count(), 5, nom)
+            cell = row.locator("td").nth(4)
+            self.assertEqual(cell.locator(".st-" + etat).count(), 1, nom)
+            self.assertIn(texte[lang], cell.inner_text(), nom)
         # rien d'indefini a l'ecran
         body = page.inner_text("body")
         self.assertNotIn("undefined", body)

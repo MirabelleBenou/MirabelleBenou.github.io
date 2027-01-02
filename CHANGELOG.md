@@ -16,7 +16,7 @@ The tools' versions and the latest releases shown on the site are updated every 
 **Mission Generator joins the suite**
 - A seventh tool: its card, after Mission Map, with links to open it, to download it for offline use and to its repository. The NEW badge moves to it from Mission Map.
 - "In pictures" has its tab, six pictures in French and in English.
-- The theatres table has a Mission Generator column; the latest news announces the tool, and its version is updated every day like the others.
+- The theatres table has a Mission Generator column, "Complete" where the tool has the terrain of the map (Syria, Germany, Caucasus, Persian Gulf, Nevada, Normandy and both Marianas) and "Editing, without the terrain" elsewhere, Iraq included; the latest news announces the tool, and its version is updated every day like the others.
 - "One flying evening" and "I create missions" now start with Mission Generator, then Mission Tools, then the briefing. The page says seven tools.
 - Credit added: DCS Real Weather, for the cloud layers.
 - The Ready Room card takes the whole width, so that no card is left alone on its row: picture on top, beside the text from 1,024 px.
