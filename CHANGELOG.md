@@ -11,7 +11,7 @@ Each release is a GitHub release tagged `HUB-V<major>.<minor>.<patch>`:
 
 The tools' versions and the latest releases shown on the site are updated every day by an action, without a release of the hub.
 
-## Unreleased
+## HUB-V1.8.0 — 2027-01-02
 
 **Mission Generator joins the suite**
 - A seventh tool: its card, after Mission Map, with links to open it, to download it for offline use and to its repository. The NEW badge moves to it from Mission Map.
