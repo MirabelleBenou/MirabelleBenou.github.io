@@ -20,7 +20,7 @@ The tools' versions and the latest releases shown on the site are updated every 
 - "One flying evening" and "I create missions" now start with Mission Generator, then Mission Tools, then the briefing. The page says seven tools.
 - Credits added: DCS Real Weather for the cloud layers, Schilly for the Persian Gulf map tiles, OpenStreetMap contributors for the place names, Copernicus WorldDEM-30 for the world relief.
 - The Ready Room card takes the whole width, so that no card is left alone on its row: picture on top, beside the text from 1,024 px.
-- Plainer wording for the hosting offer, the Agent, the "before" and "after" steps, two of the "Where to start" roles and the note on the map tiles.
+- Plainer wording for the hosting offer, the Agent, the "before" and "after" steps, two of the "Where to start" roles, the notes around the theatres table and on the map tiles, the credits, the Mission Generator card, announcement and picture captions.
 - Mission Generator's 3D picture is framed closer on the parking.
 
 ## HUB-V1.7.0 — 2026-12-27

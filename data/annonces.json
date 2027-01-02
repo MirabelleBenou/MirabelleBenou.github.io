@@ -11,8 +11,8 @@
     "en": "new tool: build a mission on the map"
    },
    "suite": {
-    "fr": "À la main ou avec le générateur, puis le .miz à emporter dans DCS et le vol à préparer dans Mission Plan.",
-    "en": "By hand or with the generator, then the .miz to take into DCS and the flight to prepare in Mission Plan."
+    "fr": "À la main ou avec le générateur. Le .miz s'ouvre ensuite dans DCS, et le vol se prépare dans Mission Plan.",
+    "en": "By hand or with the generator. The .miz then opens in DCS, and the flight is prepared in Mission Plan."
    },
    "lien": "#outil-mg",
    "remplace": [

@@ -190,7 +190,7 @@ class PageTest(PageBase):
         for h in hrefs:
             if h == DEMO:
                 continue  # le seul lien externe permis : la Ready Room de demonstration
-            self.assertTrue(h.startswith("#outil-"))
+            self.assertTrue(h.startswith("#outil-") or h == "#contact", h)
             self.assertEqual(page.locator(h).count(), 1)
 
     def test_offline_links(self):
